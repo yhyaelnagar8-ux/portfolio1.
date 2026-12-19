@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة البرمجة والذكاء الاصطناعي - الصف الثاني بكالوريا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            cairo: ['Cairo', 'sans-serif'],
+                        },
+                        colors: {
+                            primary: {
+                                50: '#eff6ff',
+                                100: '#dbeafe',
+                                500: '#3b82f6',
+                                600: '#2563eb',
+                                700: '#1d4ed8',
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 0.24);
+        }
+
+        @keyframes unitGentleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-7px) rotate(0.4deg);
+            }
+            66% {
+                transform: translateY(4px) rotate(-0.4deg);
+            }
+        }
+
+        .unit-float-card {
+            animation: unitGentleFloat 4.6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .unit-float-card:hover {
+            animation-play-state: paused;
+        }
+
+        /* تحول الكور الأربع من كورة واحدة مجمعة في المنتصف إلى مستطيلات مستقرة في الاتجاهات الأربعة */
+        @keyframes morphOrbToRect1 {
+            0% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(0.96);
+            }
+            18% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                width: min(450px, 44vw);
+                height: 196px;
+                border-radius: 24px;
+                transform: translate(calc(-50% + 23vw), calc(-50% - 17vh)) scale(1);
+            }
+        }
+
+        @keyframes morphOrbToRect2 {
+            0% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(0.96);
+            }
+            18% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                width: min(450px, 44vw);
+                height: 196px;
+                border-radius: 24px;
+                transform: translate(calc(-50% - 23vw), calc(-50% - 17vh)) scale(1);
+            }
+        }
+
+        @keyframes morphOrbToRect3 {
+            0% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(0.96);
+            }
+            18% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                width: min(450px, 44vw);
+                height: 196px;
+                border-radius: 24px;
+                transform: translate(calc(-50% + 23vw), calc(-50% + 17vh)) scale(1);
+            }
+        }
+
+        @keyframes morphOrbToRect4 {
+            0% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(0.96);
+            }
+            18% {
+                opacity: 1;
+                width: 112px;
+                height: 112px;
+                border-radius: 9999px;
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+            100% {
+                opacity: 1;
+                width: min(450px, 44vw);
+                height: 196px;
+                border-radius: 24px;
+                transform: translate(calc(-50% - 23vw), calc(-50% + 17vh)) scale(1);
+            }
+        }
+
+        .orb-burst-1 {
+            animation: morphOrbToRect1 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, width, height, opacity;
+        }
+
+        .orb-burst-2 {
+            animation: morphOrbToRect2 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, width, height, opacity;
+        }
+
+        .orb-burst-3 {
+            animation: morphOrbToRect3 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, width, height, opacity;
+        }
+
+        .orb-burst-4 {
+            animation: morphOrbToRect4 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, width, height, opacity;
+        }
+
+        @keyframes unitCardReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(8px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+            }
+        }
+
+        .unit-card-reveal {
+            opacity: 0;
+            animation: unitCardReveal 0.35s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes welcomeLineReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes teacherLineReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gradeLineReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 1800px;
+            opacity: 1;
+        }
+
+        .accordion-item.open .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .flashcard-inner {
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            backface-visibility: hidden;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        /* شاشة الترحيب المتحركة عند فتح الموقع */
+        #welcome-splash {
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s ease;
+        }
+
+        #welcome-splash.splash-exit {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.08);
+            }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes startCtaReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-welcome-line {
+            opacity: 0;
+            animation: welcomeLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
+
+        .animate-teacher-line {
+            opacity: 0;
+            animation: teacherLineReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+        }
+
+        .animate-grade-line {
+            opacity: 0;
+            animation: gradeLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+        }
+
+        .animate-start-cta {
+            opacity: 0;
+            animation: startCtaReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- واجهة الترحيب المتحركة عند فتح الموقع -->
+    <div id="welcome-splash" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white px-4 overflow-hidden select-none">
+        <!-- تأثيرات ضوئية متحركة في الخلفية -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl animate-pulse-glow"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl animate-pulse-glow"></div>
+
+        <div class="relative z-10 max-w-xl w-full text-center bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl fade-in">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-4xl shadow-lg shadow-blue-500/30 animate-float-slow">
+                🤖
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-blue-400/15 border border-blue-300/25 text-blue-200 text-xs font-bold mb-4">
+                الصف الثاني بكالوريا • البرمجة والذكاء الاصطناعي
+            </span>
+
+            <h2 class="text-xl sm:text-3xl font-black leading-relaxed text-white mb-3">
+                أهلاً بك في موقع لتعلم البرمجة والذكاء الاصطناعي، أستاذ خالد طعيمة
+            </h2>
+
+            <p class="text-xs sm:text-sm text-blue-100/80 mb-7">
+                جاري تجهيز الوحدات التعليمية التفاعلية...
+            </p>
+
+            <!-- شريط تقدم أنيق للانتقال التلقائي للوحدات -->
+            <div class="w-full max-w-xs mx-auto h-2 bg-white/15 rounded-full overflow-hidden mb-5">
+                <div class="h-full bg-gradient-to-l from-cyan-400 via-blue-400 to-indigo-400 rounded-full animate-progress-fill"></div>
+            </div>
+
+            <button type="button" onclick="dismissWelcomeSplash()" class="text-xs font-bold text-blue-200 hover:text-white underline underline-offset-4 transition-colors">
+                تخطي والانتقال للوحدات الآن ←
+            </button>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">البرمجة والذكاء الاصطناعي</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">الصف الثاني بكالوريا • الجزء الأول</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full text-xs font-bold">
+                    <span class="text-slate-600 dark:text-slate-300">تقدمك:</span>
+                    <span id="global-progress-text" class="text-blue-600 dark:text-blue-400">0%</span>
+                    <div class="w-16 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="global-progress-bar" class="h-full bg-gradient-to-l from-blue-500 to-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-colors" title="تبديل المظهر">
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <button id="replay-splash-btn" type="button" onclick="replayWelcomeSplash()" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-extrabold transition-colors flex items-center gap-1.5 border border-blue-200/70 dark:border-blue-800/60" title="إعادة تشغيل شاشة الترحيب">
+                    <span>🔄</span>
+                    <span class="hidden md:inline">إعادة الترحيب</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <nav id="breadcrumb" class="hidden flex items-center flex-wrap gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 bg-white dark:bg-slate-900 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"></nav>
+
+        <section id="view-units" class="fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold mb-3 border border-blue-100 dark:border-blue-800">
+                    منهج 2026 / 2027 • شرح تفصيلي وتفاعلي
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3">اختر الوحدة التي تريد مذاكرتها</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                    تم تطوير الشرح ليكون أكثر تفصيلاً ووضوحاً وتنظيماً باستخدام البطاقات التفاعلية، الجداول المقارنة، المخططات التوضيحية، وبطاقات الحفظ السريع (Flashcards).
+                </p>
+            </div>
+            <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <section id="view-lessons" class="hidden fade-in">
+            <div id="unit-banner" class="rounded-3xl p-6 sm:p-8 text-white mb-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="unit-banner-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2"></span>
+                        <h2 id="unit-banner-title" class="text-2xl sm:text-3xl font-black mb-2"></h2>
+                        <p id="unit-banner-desc" class="text-white/90 text-sm sm:text-base max-w-2xl"></p>
+                    </div>
+                    <button onclick="goHome()" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm font-bold backdrop-blur-sm transition-colors flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        العودة للوحدات
+                    </button>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                اختر الدرس الذي تريد البدء به:
+            </h3>
+            <div id="lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <section id="view-lesson-detail" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span id="lesson-code-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"></span>
+                            <button id="mark-complete-btn" onclick="toggleLessonComplete()" class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all border"></button>
+                        </div>
+                        <h2 id="lesson-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-4"></h2>
+                        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-100 dark:border-blue-900/50">
+                            <h4 class="text-sm font-extrabold text-blue-800 dark:text-blue-300 mb-1.5 flex items-center gap-2">
+                                <span>💡</span> الفكرة الجوهرية للدرس
+                            </h4>
+                            <p id="lesson-core-idea" class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                        <button onclick="switchLessonTab('explain')" id="tab-btn-explain" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0 bg-blue-600 text-white shadow-md shadow-blue-500/20">
+                            📖 الشرح المفصل
+                        </button>
+                        <button onclick="switchLessonTab('visual')" id="tab-btn-visual" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-400">
+                            📊 مقارنات ومخططات
+                        </button>
+                        <button onclick="switchLessonTab('quiz')" id="tab-btn-quiz" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-400">
+                            🎯 اختبار الفهم
+                        </button>
+                    </div>
+
+                    <div id="tab-content-explain" class="space-y-4">
+                        <div class="flex items-center justify-between px-1">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">اضغط على أي محور لفتحه أو إغلاقه وتسهيل المذاكرة:</p>
+                            <button onclick="toggleAllAccordions()" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">فتح / إغلاق الكل</button>
+                        </div>
+                        <div id="lesson-summary-points" class="space-y-3"></div>
+                    </div>
+
+                    <div id="tab-content-visual" class="hidden space-y-5">
+                        <div id="lesson-visual-container" class="space-y-5"></div>
+                    </div>
+
+                    <div id="tab-content-quiz" class="hidden">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-5">
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                        <span>🎯</span> اختبر فهمك للدرس
+                                    </h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">اختر الإجابة الصحيحة وسيظهر لك التفسير فوراً.</p>
+                                </div>
+                                <span id="quiz-score-badge" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"></span>
+                            </div>
+                            <div id="lesson-quiz-container" class="space-y-5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm lg:sticky lg:top-24">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                <span>🔑</span> بطاقات المصطلحات
+                            </h3>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">اضغط للقلب</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختبر حفظك للتعريفات بالضغط على كل بطاقة.</p>
+                        <div id="lesson-terms" class="space-y-3 mb-6"></div>
+
+                        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-2.5">
+                            <button id="next-lesson-btn" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md shadow-blue-500/20">
+                                <span>الدرس التالي</span>
+                                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                            <button onclick="backToCurrentUnit()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors">
+                                العودة لقائمة دروس الوحدة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>مصممة لتسهيل الفهم والمذاكرة من كتاب <strong>البرمجة والذكاء الاصطناعي - الصف الثاني بكالوريا (الجزء الأول)</strong></p>
+        <p class="mt-1.5 font-semibold text-slate-600 dark:text-slate-300">أنشئ باستخدام يحيى أيمن بمساعدة الذكاء الاصطناعي</p>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الدروس التفصيلية (14 درساً في 4 وحدات)
+        const curriculum = [
+            {
+                id: 'unit-1',
+                number: 'الوحدة الأولى',
+                title: 'تكنولوجيا المعلومات والمجتمع',
+                desc: 'رحلة شاملة من تطور الحواسيب إلى الذكاء الاصطناعي وتطبيقاته اليومية وقضاياه الأخلاقية.',
+                gradient: 'from-blue-600 to-cyan-500',
+                icon: '🤖',
+                lessons: [
+                    {
+                        id: '1-1',
+                        code: 'الدرس 1-1',
+                        title: 'تطور تكنولوجيا المعلومات والتحول الاجتماعي',
+                        pages: 'صفحة 4 - 11',
+                        coreIdea: 'مرت تكنولوجيا المعلومات بمراحل متتابعة أضافت في كل مرحلة تقنية أو جهازاً جديداً، ولم يقتصر الأثر على الأجهزة فقط، بل غيّر معه جذرياً طريقة تواصل المجتمع وعمله وتعلمه وتجارته.',
+                        summary: [
+                            {
+                                title: 'المراحل التاريخية الخمس لتطور تكنولوجيا المعلومات (IT)',
+                                bullets: [
+                                    '<strong>الأربعينيات – الستينيات (فجر الحوسبة):</strong> ظهرت الحواسيب الإلكترونية الأولى الضخمة مثل <em>ENIAC</em>، وكانت تعتمد على الصمامات المفرغة (Vacuum Tubes)، واستُخدمت أساساً للأغراض العسكرية والحسابات العلمية المعقدة.',
+                                    '<strong>السبعينيات – الثمانينيات (عصر الحواسيب الشخصية):</strong> أدى اختراع المعالجات الدقيقة والترانزستورات إلى تصغير الحجم، فانتشرت الحواسيب الشخصية (PCs) في المكاتب والمنازل.',
+                                    '<strong>التسعينيات (ثورة الإنترنت والويب):</strong> أُتيح الإنترنت للاستخدام التجاري وظهرت شبكة الويب العالمية (WWW)، فتحولت المعلومات من ورقية ومحدودة إلى متاحة عالمياً.',
+                                    '<strong>الألفية الجديدة (عصر الهواتف الذكية):</strong> أصبح الحاسوب في جيب كل شخص متصلاً بالإنترنت طوال الوقت، مما مهّد لانتشار التطبيقات ووسائل التواصل.',
+                                    '<strong>العقد الثاني من الألفية فصاعداً (الحوسبة السحابية والذكاء الاصطناعي):</strong> الاعتماد على الخوادم السحابية، وتحليل البيانات الضخمة (Big Data)، وانتشار أنظمة الذكاء الاصطناعي.'
+                                ],
+                                note: 'كل مرحلة لم تلغِ التي قبلها، بل بنت عليها وأضافت قدرة جديدة للمجتمع.'
+                            },
+                            {
+                                title: 'قانون مور وتحدياته الفيزيائية الحديثة',
+                                bullets: [
+                                    '<strong>مفهوم قانون مور:</strong> هو ملاحظة تاريخية (وليس قانوناً فيزيائياً ثابتاً) وضعها غوردون مور، تصف أن عدد الترانزستورات داخل الدائرة المتكاملة يتضاعف تقريباً كل <strong>عامين</strong>، مما يضاعف سرعة المعالجة ويخفض التكلفة.',
+                                    '<strong>لماذا يواجه قانون مور تحديات اليوم؟</strong> لأن تصغير الترانزستور لمقياس النانومتر أظهر عقبات فيزيائية مثل <strong>تيارات التسرب الكهربائي</strong> و<strong>التأثيرات الكمومية</strong> والحرارة العالية.',
+                                    '<strong>البديل الهندسي الحديث:</strong> بدلاً من الاعتماد فقط على التصغير وزيادة التردد، تتجه الشركات إلى <strong>تعدد الأنوية (Multi-core)</strong> والمعالجات المتخصصة للذكاء الاصطناعي (GPU/NPU).'
+                                ]
+                            },
+                            {
+                                title: 'أبرز التغيرات الاجتماعية الخمسة الناتجة عن IT',
+                                bullets: [
+                                    '<strong>شبكات التواصل الاجتماعي (SNS):</strong> غيّرت طريقة تكوين العلاقات ونشر الأخبار وتبادل الآراء لحظياً.',
+                                    '<strong>التجارة الإلكترونية:</strong> أتاحت الشراء والبيع على مدار الساعة ومن أي مكان دون التقيد بموقع جغرافي.',
+                                    '<strong>العمل عن بُعد:</strong> مكنت الموظفين من أداء مهامهم عبر الإنترنت وأدوات الاجتماعات المرئية.',
+                                    '<strong>التعلم عبر الإنترنت:</strong> وفرت المنصات التعليمية والفيديوهات والمقررات الرقمية للجميع.',
+                                    '<strong>الدفع غير النقدي:</strong> استبدلت النقود الورقية بالبطاقات البنكية والمحافظ الإلكترونية ورموز الاستجابة السريعة (QR).'
+                                ]
+                            },
+                            {
+                                title: 'التقنيات الناشئة البارزة التي تشكل المستقبل',
+                                bullets: [
+                                    '<strong>القيادة الذاتية والحوسبة الطرفية:</strong> تعتمد السيارات ذاتية القيادة على <em>الحوسبة الطرفية (Edge Computing)</em> لمعالجة بيانات الكاميرات والمستشعرات فوراً داخل السيارة لتقليل زمن الاستجابة (Latency) وتجنب تأخر الإرسال للسحابة.',
+                                    '<strong>الواقع المعزز (AR) مقابل الواقع الافتراضي (VR):</strong> الواقع المعزز يضيف عناصر رقمية فوق العالم الحقيقي (مثل فلاتر الكاميرا)، بينما الواقع الافتراضي يعزلك في بيئة رقمية كاملة ثلاثية الأبعاد.',
+                                    '<strong>الحوسبة الكمومية (Quantum Computing):</strong> تستخدم وحدات تُسمى <em>الكيوبت (Qubit)</em> تستفيد من مبدأ <strong>التراكب الكمومي</strong> لتمثيل $0$ و $1$ معاً في نفس الوقت، مما يمنحها قدرة هائلة في حل مسائل محددة معقدة.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'مقارنة سريعة: التقنيات الناشئة',
+                            type: 'table',
+                            headers: ['التقنية', 'فكرتها الأساسية', 'أبرز ميزة / استخدام'],
+                            rows: [
+                                ['الحوسبة الطرفية', 'معالجة البيانات محلياً على الجهاز نفسه', 'تقليل زمن الاستجابة (ضروري للقيادة الذاتية)'],
+                                ['الواقع المعزز (AR)', 'دمج عناصر رقمية داخل الواقع الحقيقي', 'التعليم، الألعاب، تجربة المنتجات'],
+                                ['الواقع الافتراضي (VR)', 'بيئة رقمية افتراضية كاملة ومعزولة', 'التدريب والمحاكاة والألعاب ثلاثية الأبعاد'],
+                                ['الحوسبة الكمومية', 'استخدام الكيوبت والتراكب الكمومي', 'حل المسائل الرياضية والكيميائية المعقدة جداً']
+                            ]
+                        },
+                        terms: [
+                            { term: 'قانون مور', def: 'ملاحظة تاريخية تصف تضاعف عدد الترانزستورات في الشريحة تقريباً كل عامين.' },
+                            { term: 'الحوسبة الطرفية (Edge)', def: 'معالجة البيانات فوراً على الجهاز نفسه بدلاً من إرسالها لخادم سحابي بعيد لتقليل زمن الاستجابة.' },
+                            { term: 'الكيوبت (Qubit)', def: 'وحدة المعلومات في الحاسوب الكمومي ويمكنها تمثيل مزيج من 0 و1 معاً عبر التراكب.' },
+                            { term: 'AR مقابل VR', def: 'AR يضيف عناصر رقمية للواقع الحقيقي، بينما VR ينشئ عالماً افتراضياً كاملاً.' }
+                        ],
+                        quiz: [
+                            { q: 'في أي فترة زمنية أتيح الإنترنت للاستخدام التجاري وظهرت شبكة الويب العالمية؟', options: ['السبعينيات', 'التسعينيات', 'الأربعينيات', 'العقد الثاني من الألفية'], answer: 1, explain: 'في فترة التسعينيات أتيح الإنترنت تجارياً وانتشر الويب (WWW) مما أطلق ثورة المعلومات الرقمية.' },
+                            { q: 'لماذا تعتمد السيارات ذاتية القيادة على الحوسبة الطرفية بدلاً من السحابية في القرارات اللحظية؟', options: ['لتوفير مساحة التخزين', 'لتقليل زمن الاستجابة ومعالجة البيانات فوراً داخل السيارة', 'لأن السحابة لا تدعم الصور', 'لتقليل استهلاك الكهرباء فقط'], answer: 1, explain: 'في القيادة الذاتية، التأخير لثانية واحدة قد يسبب حادثاً، لذا تعالج البيانات فوراً على الجهاز (Edge).' },
+                            { q: 'ما السبب الفيزيائي الذي يمثل تحدياً أمام استمرار قانون مور حالياً؟', options: ['انخفاض سرعة الإنترنت', 'تيارات التسرب والتأثيرات الكمومية عند التصغير الشديد', 'نقص الشاشات', 'عدم الحاجة لمعالجات أسرع'], answer: 1, explain: 'عند تصغير الترانزستور لأبعاد ذرية تظهر تيارات التسرب الكهربائي والتأثيرات الكمومية.' }
+                        ]
+                    },
+                    {
+                        id: '1-2',
+                        code: 'الدرس 1-2',
+                        title: 'كيف يعمل الذكاء الاصطناعي',
+                        pages: 'صفحة 12 - 17',
+                        coreIdea: 'الذكاء الاصطناعي ليس تقنية واحدة، بل هو مظلة واسعة تتداخل بداخلها مجالات فرعية: يضم التعلم الآلي، والذي يضم بداخله التعلم العميق، والذي تعتمد عليه غالبية أنظمة الذكاء الاصطناعي التوليدي الحديثة.',
+                        summary: [
+                            {
+                                title: 'المظلة الكبرى: الذكاء الاصطناعي (AI)',
+                                bullets: [
+                                    '<strong>التعريف:</strong> أنظمة حاسوبية قادرة على تنفيذ مهام تتطلب عادةً ذكاءً بشرياً، مثل: التعلم من البيانات، التنبؤ، التعرف على الصور والكلام، الترجمة، وتوليد المحتوى.',
+                                    '<strong>ملاحظة هامة:</strong> البرمجة التقليدية تعتمد على قواعد ثابتة يكتبها المبرمج (إذا حدث كذا فافعل كذا)، أما الذكاء الاصطناعي فيستطيع التكيف والتعلم.'
+                                ]
+                            },
+                            {
+                                title: 'التعلم الآلي (Machine Learning - ML)',
+                                bullets: [
+                                    '<strong>كيف يعمل؟</strong> فرع من الذكاء الاصطناعي تتعلم فيه النماذج <strong>الأنماط والعلاقات من البيانات</strong> لإجراء تنبؤات أو تصنيفات دون برمجة كل قاعدة صراحةً.',
+                                    '<strong>أمثلة يومية:</strong> مرشحات الرسائل المزعجة (Spam Filters)، وتوصيات المنتجات على متاجر التسوق، والتنبؤ بأسعار العقارات.'
+                                ]
+                            },
+                            {
+                                title: 'التعلم العميق (Deep Learning) والشبكات العصبية',
+                                bullets: [
+                                    '<strong>الفكرة:</strong> أسلوب متقدم من التعلم الآلي يعتمد على <strong>شبكات عصبية اصطناعية متعددة الطبقات</strong> مستوحاة بشكل مبسط من خلايا الدماغ البشري.',
+                                    '<strong>مكونات الشبكة العصبية:</strong> تتكون من <strong>طبقة إدخال</strong> (تستقبل البيانات مثل بكسلات الصورة)، و<strong>طبقات مخفية</strong> (تستخلص الأنماط المعقدة تدريجياً)، و<strong>طبقة إخراج</strong> (تُخرج القرار أو التصنيف النهائي).',
+                                    '<strong>أبرز استخداماته:</strong> التعرف الدقيق على الكلام، تحليل الصور الطبية، والترجمة الآلية المتقدمة.'
+                                ]
+                            },
+                            {
+                                title: 'الذكاء الاصطناعي التوليدي (GenAI) ومخاطر الهلوسة',
+                                bullets: [
+                                    '<strong>الذكاء التوليدي:</strong> أنظمة متقدمة (تعتمد غالباً على التعلم العميق) لا تكتفي بتصنيف البيانات، بل <strong>تنشئ محتوى جديداً تماماً</strong> مثل النصوص، الصور، الأكواد البرمجية، والصوتيات (مثل ChatGPT).',
+                                    '<strong>مفهوم الهلوسة (Hallucination):</strong> هي ظاهرة خطيرة ينتج فيها الذكاء الاصطناعي التوليدي معلومات أو حقائق <strong>تبدو مقنعة جداً لغوياً لكنها غير صحيحة واقعياً</strong>، لذلك يجب دائماً التحقق البشري من مخرجاته.'
+                                ],
+                                note: 'الترتيب من الأوسع للأكثر تخصصاً: الذكاء الاصطناعي (AI) ← التعلم الآلي (ML) ← التعلم العميق (DL) ← الذكاء التوليدي (GenAI).'
+                            }
+                        ],
+                        visual: {
+                            title: 'التسلسل الهرمي لأنظمة الذكاء الاصطناعي',
+                            type: 'flow',
+                            steps: [
+                                { label: 'الذكاء الاصطناعي (AI)', desc: 'المجال الأوسع لإعادة إنتاج السلوك الذكي' },
+                                { label: 'التعلم الآلي (ML)', desc: 'تعلم الأنماط من البيانات دون قواعد ثابتة' },
+                                { label: 'التعلم العميق (DL)', desc: 'شبكات عصبية متعددة الطبقات' },
+                                { label: 'الذكاء التوليدي (GenAI)', desc: 'إنشاء نصوص وصور ومحتوى جديد' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'الذكاء الاصطناعي (AI)', def: 'المجال الأوسع لتطوير أنظمة تحاكي القدرات الذكية البشرية.' },
+                            { term: 'التعلم الآلي (ML)', def: 'فرع من AI يتعلم فيه النموذج الأنماط من البيانات للتنبؤ والتصنيف.' },
+                            { term: 'الشبكة العصبية', def: 'نموذج حاسوبي مكون من طبقات إدخال وطبقات مخفية وطبقة إخراج.' },
+                            { term: 'الهلوسة (Hallucination)', def: 'إنتاج الذكاء الاصطناعي التوليدي لمعلومات غير صحيحة تبدو مقنعة.' }
+                        ],
+                        quiz: [
+                            { q: 'أي مما يلي يمثل الترتيب الصحيح من الأوسع إلى الأكثر تخصصاً؟', options: ['التوليدي ← العميق ← الآلي ← AI', 'AI ← التعلم الآلي ← التعلم العميق ← التوليدي', 'التعلم الآلي ← AI ← العميق', 'كلها تقنيات منفصلة لا علاقة بينها'], answer: 1, explain: 'AI هو المظلة الكبرى، ويضم بداخله ML، وبداخله DL، ومنه تنبثق معظم أنظمة GenAI.' },
+                            { q: 'ما وظيفة الطبقات المخفية في الشبكة العصبية الاصطناعية؟', options: ['عرض النتيجة النهائية للمستخدم فقط', 'استخلاص الأنماط والعلاقات المعقدة تدريجياً من البيانات', 'تخزين كلمات المرور', 'إغلاق الاتصال بالإنترنت'], answer: 1, explain: 'تتلقى طبقة الإدخال البيانات، بينما تقوم الطبقات المخفية بمعالجة واستخلاص الأنماط المعقدة.' },
+                            { q: 'ما المصطلح الذي يصف إنتاج الذكاء التوليدي لمعلومات خاطئة بصياغة مقنعة؟', options: ['التراكب الكمومي', 'الهلوسة (Hallucination)', 'الاستئصال', 'التشفير'], answer: 1, explain: 'الهلوسة تعني توليد نص يبدو واثقاً وصحيحاً لكنه غير مطابق للواقع.' }
+                        ]
+                    },
+                    {
+                        id: '1-3',
+                        code: 'الدرس 1-3',
+                        title: 'الذكاء الاصطناعي في الحياة اليومية والصناعة',
+                        pages: 'صفحة 18 - 23',
+                        coreIdea: 'الذكاء الاصطناعي بارع جداً في اكتشاف الأنماط في كميات ضخمة من البيانات، ولكن الحكم البشري والإشراف الأخلاقي يظلان ضروريين في القرارات الحساسة التي تؤثر على حياة الإنسان.',
+                        summary: [
+                            {
+                                title: 'تطبيقات الذكاء الاصطناعي في الحياة اليومية',
+                                bullets: [
+                                    '<strong>أنظمة التوصية (Recommendation Systems):</strong> تحلل سلوكك السابق (ما شاهدته أو اشتريته) لتقترح عليك فيديوهات أو منتجات تناسب اهتماماتك (مثل YouTube وAmazon).',
+                                    '<strong>المساعدات الصوتية:</strong> تتعرف على كلامك الطبيعي وتنفذ أوامرك (مثل Siri ومساعد جوجل).',
+                                    '<strong>الترجمة الآلية والتعرف على الوجه:</strong> ترجمة النصوص فوراً بين اللغات، وفتح الهواتف الذكية ببصمة الوجه.'
+                                ]
+                            },
+                            {
+                                title: 'تطبيقات الذكاء الاصطناعي في القطاعات الصناعية',
+                                bullets: [
+                                    '<strong>الرعاية الصحية:</strong> المساعدة في تحليل صور الأشعة السينية (X-ray) والرنين المغناطيسي لاكتشاف الأمراض مبكراً بدقة عالية.',
+                                    '<strong>الزراعة الذكية:</strong> استخدام الصور والمستشعرات لاكتشاف الآفات الزراعية مبكراً وتحديد أفضل موعد للري والحصاد.',
+                                    '<strong>التصنيع والصناعة:</strong> <em>الصيانة التنبؤية</em> (توقع أعطال الآلات قبل حدوثها لتجنب توقف الإنتاج) وفحص جودة المنتجات آلياً.',
+                                    '<strong>الخدمات اللوجستية والنقل:</strong> تحسين مسارات شاحنات التوصيل لتقليل استهلاك الوقود وتوفير الوقت.'
+                                ]
+                            },
+                            {
+                                title: 'ما يبرع فيه الذكاء الاصطناعي مقابل ما يتطلب الحذر البشري',
+                                bullets: [
+                                    '<strong>نقاط القوة:</strong> السرعة الفائقة، معالجة كميات هائلة من البيانات، اكتشاف الأنماط الدقيقة، والتنبؤ الاحتمالي.',
+                                    '<strong>ما يتطلب الحذر والإشراف البشري:</strong> القرارات الأخلاقية والقانونية، حماية خصوصية البيانات، جودة البيانات (لأن البيانات السيئة تعطي نتائج سيئة)، خطر الهلوسة، وحماية حقوق المؤلف والملكية الفكرية.'
+                                ],
+                                note: 'في المجالات الحساسة مثل الطب والقضاء، يُستخدم AI كـ "مساعد" للخبير البشري وليس بديلاً عنه.'
+                            }
+                        ],
+                        visual: {
+                            title: 'تطبيقات AI في القطاعات المختلفة',
+                            type: 'table',
+                            headers: ['القطاع', 'أبرز تطبيق للذكاء الاصطناعي', 'الفائدة الرئيسية'],
+                            rows: [
+                                ['الرعاية الصحية', 'تشخيص الأشعة والصور الطبية', 'اكتشاف مبكر ومساعدة الطبيب'],
+                                ['الزراعة', 'كشف الآفات ومواعيد الحصاد', 'زيادة الإنتاج وتقليل الفاقد'],
+                                ['التصنيع', 'الصيانة التنبؤية وفحص الجودة', 'منع الأعطال المفاجئة'],
+                                ['اللوجستيات', 'تحسين مسارات التوصيل', 'توفير الوقت وتقليل التكلفة']
+                            ]
+                        },
+                        terms: [
+                            { term: 'نظام التوصية', def: 'نظام يتنبأ بتفضيلات المستخدم اعتماداً على بيانات سلوكه وتفاعلاته السابقة.' },
+                            { term: 'الصيانة التنبؤية', def: 'استخدام بيانات المستشعرات للتنبؤ بأعطال الآلات قبل وقوعها.' },
+                            { term: 'الصندوق الأسود', def: 'حالة يكون فيها من الصعب تفسير كيف توصل نموذج الذكاء الاصطناعي إلى قراره.' }
+                        ],
+                        quiz: [
+                            { q: 'ما استخدام الذكاء الاصطناعي في قطاع التصنيع لتقليل التوقف المفاجئ للآلات؟', options: ['تشخيص الأشعة', 'الصيانة التنبؤية وفحص الجودة', 'اقتراح الفيديوهات', 'تحسين مسارات السفن'], answer: 1, explain: 'الصيانة التنبؤية تحلل بيانات الآلات لتتوقع الأعطال قبل حدوثها.' },
+                            { q: 'لماذا يجب أن يراجع الطبيب البشري تشخيص الذكاء الاصطناعي للصور الطبية؟', options: ['لأن الحاسوب بطيء', 'لأن أثر الخطأ مرتفع ويحتاج إلى حكم ومسؤولية بشرية', 'لأن AI لا يستطيع رؤية الصور', 'لأنه لا يعمل إلا بالإنترنت'], answer: 1, explain: 'في القرارات عالية المخاطر كالطب، يتحمل البشر المسؤولية الأخلاقية والقانونية.' }
+                        ]
+                    },
+                    {
+                        id: '1-4',
+                        code: 'الدرس 1-4',
+                        title: 'القضايا الأخلاقية للذكاء الاصطناعي',
+                        pages: 'صفحة 24 - 30',
+                        coreIdea: 'إذا كانت البيانات التي يتدرب عليها الذكاء الاصطناعي متحيزة، فإنه يكرر هذا التحيز ويضخمه. الاستخدام المسؤول يتطلب التحقق من العدالة، الشفافية، حماية الخصوصية، وتحديد المساءلة.',
+                        summary: [
+                            {
+                                title: 'التحيز الخوارزمي (Algorithmic Bias)',
+                                bullets: [
+                                    '<strong>المفهوم:</strong> هو انحراف في مخرجات النظام يؤدي إلى نتائج غير عادلة أو تمييزية ضد فئة معينة (مثل تفضيل الذكور على الإناث في نظام فرز السير الذاتية للتوظيف).',
+                                    '<strong>أسباب حدوثه:</strong> قد ينشأ بسبب <strong>بيانات تدريب متحيزة تاريخياً</strong> أو غير ممثلة لكل الفئات، أو بسبب تصميم غير مناسب للخوارزمية ومعايير التقييم.'
+                                ]
+                            },
+                            {
+                                title: 'الخصوصية والذكاء الاصطناعي القابل للتفسير (XAI)',
+                                bullets: [
+                                    '<strong>تحدي الخصوصية:</strong> توسّع أنظمة التعرف على الوجه وجمع البيانات الضخمة عن المستخدمين يشكل تهديداً للمراقبة المستمرة وانتهاك الخصوصية الشخصية.',
+                                    '<strong>الذكاء القابل للتفسير (XAI):</strong> تقنيات تهدف إلى فتح "الصندوق الأسود" ومساعدة البشر على فهم <strong>السبب والمنطق</strong> وراء قرار النظام (مثلاً: لماذا رفض النظام طلب القرض؟).'
+                                ]
+                            },
+                            {
+                                title: 'المبادئ الأربعة لأخلاقيات الذكاء الاصطناعي',
+                                bullets: [
+                                    '<strong>1. العدالة (Fairness):</strong> ضمان عدم التمييز الظالم بين الأفراد أو المجموعات في نتائج النظام.',
+                                    '<strong>2. الشفافية (Transparency):</strong> توضيح آلية عمل النظام وحدوده وإخبار المستخدم عندما يتفاعل مع ذكاء اصطناعي.',
+                                    '<strong>3. حماية الخصوصية (Privacy):</strong> جمع واستخدام البيانات الشخصية بشكل آمن وموافق عليه وقانوني.',
+                                    '<strong>4. المساءلة (Accountability):</strong> تحديد واضح للجهة أو الأشخاص المسؤولين عن قرارات النظام وإمكانية محاسبتهم.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'المبادئ الأربعة للاستخدام الأخلاقي للذكاء الاصطناعي',
+                            type: 'flow',
+                            steps: [
+                                { label: 'العدالة', desc: 'نتائج غير تمييزية للجميع' },
+                                { label: 'الشفافية', desc: 'وضوح آلية اتخاذ القرار وحدوده' },
+                                { label: 'الخصوصية', desc: 'حماية البيانات الشخصية' },
+                                { label: 'المساءلة', desc: 'تحديد المسؤول عن الأخطاء' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'التحيز الخوارزمي', def: 'انحراف في مخرجات AI يؤدي إلى نتائج غير عادلة أو تمييزية.' },
+                            { term: 'XAI', def: 'الذكاء الاصطناعي القابل للتفسير، والذي يساعد البشر على فهم أسباب قرارات النظام.' },
+                            { term: 'المساءلة', def: 'تحديد الجهات المسؤولة عن نتائج النظام وإمكانية محاسبتها وتصحيح الأخطاء.' }
+                        ],
+                        quiz: [
+                            { q: 'ما السبب الأكثر شيوعاً لظهور التحيز الخوارزمي في أنظمة الذكاء الاصطناعي؟', options: ['سرعة الإنترنت البطيئة', 'بيانات التدريب المتحيزة أو غير الممثلة لجميع الفئات', 'حجم شاشة الكمبيوتر', 'نوع المتصفح'], answer: 1, explain: 'يتعلم النموذج من البيانات، فإذا كانت متحيزة فسيكرر نفس التحيز في قراراته.' },
+                            { q: 'أي مبدأ أخلاقي يعني إتاحة معلومات واضحة عن كيفية اتخاذ القرار وحدود النظام؟', options: ['الشفافية', 'الخصوصية', 'العدالة', 'المساءلة'], answer: 0, explain: 'الشفافية تضمن وضوح آلية عمل النظام وإعلام المستخدم بحدوده.' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'unit-2',
+                number: 'الوحدة الثانية',
+                title: 'الأمن السيبراني',
+                desc: 'كيف تحمي الاتصالات والشبكات والبيانات باستخدام التشفير والدفاع في العمق وإدارة المخاطر.',
+                gradient: 'from-emerald-600 to-teal-500',
+                icon: '🛡️',
+                lessons: [
+                    {
+                        id: '2-1',
+                        code: 'الدرس 2-1',
+                        title: 'تقنيات التشفير والمصادقة',
+                        pages: 'صفحة 31 - 37',
+                        coreIdea: 'الأمان الحقيقي عبر الإنترنت لا يعتمد على تقنية واحدة منفردة، بل على تكامل التشفير، الشهادات الرقمية، التوقيعات الرقمية، والمصادقة متعددة العوامل.',
+                        summary: [
+                            {
+                                title: 'كيف يعمل اتصال HTTPS ومصافحة TLS؟',
+                                bullets: [
+                                    '<strong>المفهوم:</strong> HTTPS هو بروتوكول HTTP العادي ولكن منقول عبر قناة اتصال مؤمّنة ومشفرة بواسطة <strong>TLS</strong>.',
+                                    '<strong>خطوات المصافحة (Handshake):</strong> في البداية يُستخدم <strong>التشفير بالمفتاح العام</strong> والشهادات الرقمية للتحقق من هوية الخادم والاتفاق الآمن على <em>مفتاح جلسة مشترك</em>.',
+                                    '<strong>نقل البيانات الفعلي:</strong> بعد الاتفاق على مفتاح الجلسة، يتحول الاتصال إلى <strong>التشفير المتماثل</strong> لأنه أسرع وأكثر كفاءة في حماية البيانات المتبادلة أثناء الجلسة.'
+                                ]
+                            },
+                            {
+                                title: 'المصادقة الثنائية (2FA) ومتعددة العوامل (MFA)',
+                                bullets: [
+                                    '<strong>فئات عوامل المصادقة الثلاث:</strong> 1) <em>المعرفة</em> (شيء تعرفه مثل كلمة المرور أو PIN). 2) <em>الحيازة</em> (شيء تملكه مثل هاتفك أو بطاقة ذكية). 3) <em>السمات الحيوية</em> (شيء يخص جسدك مثل البصمة أو الوجه).',
+                                    '<strong>قاعدة مهمة جداً للامتحان:</strong> استخدام كلمتي مرور مختلفتين أو سؤالين سريين <strong>لا يُعد 2FA</strong> لأنهما من نفس الفئة (المعرفة). يجب الجمع بين فئتين مختلفتين.'
+                                ]
+                            },
+                            {
+                                title: 'التكامل بين تقنيات الحماية',
+                                bullets: [
+                                    '<strong>التشفير:</strong> يحمي <em>السرية</em> (يمنع المتنصت من قراءة البيانات).',
+                                    '<strong>الشهادة الرقمية:</strong> تتحقق من <em>هوية الخادم</em> (تضمن أنك تتحدث مع البنك الحقيقي لا موقع مزيف).',
+                                    '<strong>التوقيع الرقمي:</strong> يضمن <em>السلامة</em> (يكتشف أي تلاعب) ويدعم <em>عدم التنصل</em> (يثبت هوية المرسل).',
+                                    '<strong>المصادقة الثنائية (2FA):</strong> تمنع الدخول غير المصرح به حتى لو سُرقت كلمة المرور.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'وظيفة كل تقنية أمنية في حماية الاتصال',
+                            type: 'table',
+                            headers: ['التقنية', 'الوظيفة الأساسية', 'مثال تطبيقي'],
+                            rows: [
+                                ['التشفير المتماثل', 'حماية سرية البيانات بسرعة وكفاءة', 'تشفير بيانات الجلسة بعد مصافحة TLS'],
+                                ['الشهادة الرقمية', 'إثبات هوية الخادم والموقع', 'قفل الأمان HTTPS في المتصفح'],
+                                ['التوقيع الرقمي', 'كشف التلاعب ودعم عدم التنصل', 'توقيع العقود والمستندات الرقمية'],
+                                ['المصادقة الثنائية (2FA)', 'منع الدخول غير المصرح به', 'كلمة مرور + رمز تطبيق على الهاتف']
+                            ]
+                        },
+                        terms: [
+                            { term: 'HTTPS', def: 'بروتوكول HTTP منقول عبر اتصال TLS مؤمن ومشفر.' },
+                            { term: 'التشفير المتماثل', def: 'تشفير سريع يستخدم نفس المفتاح للتشفير وفك التشفير لحماية بيانات الجلسة.' },
+                            { term: '2FA', def: 'المصادقة باستخدام عاملين مستقلين من فئتين مختلفتين (معرفة، حيازة، حيوية).' },
+                            { term: 'عدم التنصل', def: 'إثبات أن المرسل لا يستطيع إنكار إرساله للرسالة بفضل التوقيع الرقمي.' }
+                        ],
+                        quiz: [
+                            { q: 'أي مما يلي يُعد مثالاً صحيحاً على المصادقة الثنائية (2FA)؟', options: ['كلمتا مرور مختلفتان', 'كلمة مرور + رمز مؤقت من تطبيق على الهاتف', 'اسم المستخدم + سؤال سري', 'بريد إلكتروني + كلمة مرور'], answer: 1, explain: 'كلمة المرور (معرفة) + رمز الهاتف (حيازة) يجمعان بين فئتين مختلفتين.' },
+                            { q: 'ما دور التشفير المتماثل في اتصال HTTPS؟', options: ['التحقق من هوية الخادم', 'حماية بيانات الجلسة بسرعة وكفاءة بعد تبادل مفتاح الجلسة', 'توقيع العقود', 'إدارة جدار الحماية'], answer: 1, explain: 'يُستخدم المفتاح العام لتبادل مفتاح الجلسة، ثم المتماثل لأنه أسرع للبيانات.' }
+                        ]
+                    },
+                    {
+                        id: '2-2',
+                        code: 'الدرس 2-2',
+                        title: 'تصميم أمان الشبكات',
+                        pages: 'صفحة 38 - 43',
+                        coreIdea: 'الأمان القوي للشبكات يعتمد على استراتيجيتين رئيسيتين: الدفاع في العمق (تكديس عدة طبقات حماية متتالية) ونهج انعدام الثقة (التحقق من كل طلب وصول دون منح ثقة تلقائية).',
+                        summary: [
+                            {
+                                title: 'جدار الحماية (Firewall) والشبكة الافتراضية الخاصة (VPN)',
+                                bullets: [
+                                    '<strong>جدار الحماية (Firewall):</strong> يعمل كحارس على مدخل الشبكة، يراقب حركة الاتصال الداخلة والخارجة ويسمح بها أو يمنعها وفق <strong>قواعد أمنية محددة مسبقاً</strong>.',
+                                    '<strong>الشبكة الافتراضية الخاصة (VPN):</strong> تنشئ نفقاً مشفراً عبر الإنترنت العام لحماية بيانات الموظفين عند العمل عن بُعد أو لربط فروع الشركة بأمان.'
+                                ]
+                            },
+                            {
+                                title: 'المنطقة المعزولة (DMZ - Demilitarized Zone)',
+                                bullets: [
+                                    '<strong>المفهوم:</strong> هي منطقة وسطى مفصولة بجدران حماية تُوضع فيها <strong>الخوادم المعرضة للإنترنت العام</strong> (مثل خادم موقع الويب وخادم البريد الإلكتروني).',
+                                    '<strong>لماذا نستخدمها؟</strong> حتى لو نجح مهاجم في اختراق خادم الويب، يظل معزولاً في الـ DMZ ولا يستطيع الوصول مباشرةً إلى الشبكة الداخلية التي تحتوي على البيانات السرية.'
+                                ]
+                            },
+                            {
+                                title: 'استراتيجية الدفاع في العمق ونهج انعدام الثقة (Zero Trust)',
+                                bullets: [
+                                    '<strong>الدفاع في العمق (Defense in Depth):</strong> عدم الاعتماد على خط دفاع واحد، بل تكديس <strong>4 طبقات حماية</strong>: 1) مدخل الشبكة (Firewall). 2) مسار الاتصال (VPN/TLS). 3) وضع الخوادم (DMZ). 4) الأجهزة الطرفية (مضاد فيروسات وتحديثات).',
+                                    '<strong>نهج انعدام الثقة (Zero Trust):</strong> يقوم على قاعدة "لا تثق أبداً، وتحقق دائماً"؛ أي أنه لا يمنح ثقة تلقائية لأي مستخدم أو جهاز حتى لو كان داخل شبكة الشركة، بل يفحص الهوية والصلاحيات في كل طلب وصول.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'الطبقات الأربع لاستراتيجية الدفاع في العمق',
+                            type: 'flow',
+                            steps: [
+                                { label: '1. مدخل الشبكة', desc: 'جدران الحماية (Firewall) لتصفية الحركة' },
+                                { label: '2. مسار الاتصال', desc: 'تشفير النقل عبر VPN و TLS' },
+                                { label: '3. وضع الخوادم', desc: 'عزل الخوادم العامة داخل DMZ' },
+                                { label: '4. الأجهزة الطرفية', desc: 'التحديثات ومكافحة البرمجيات الخبيثة' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'جدار الحماية', def: 'نظام يراقب حركة الشبكة ويسمح أو يمنع الاتصال وفق قواعد محددة.' },
+                            { term: 'VPN', def: 'نفق مشفر عبر الإنترنت العام لحماية الاتصال عن بُعد وربط الفروع.' },
+                            { term: 'DMZ', def: 'منطقة معزولة توضع فيها الخوادم العامة لفصلها عن الشبكة الداخلية.' },
+                            { term: 'انعدام الثقة', def: 'التحقق من الهوية والصلاحيات عند كل وصول دون منح ثقة تلقائية.' }
+                        ],
+                        quiz: [
+                            { q: 'ما الغرض الأساسي من وضع خادم موقع الشركة داخل المنطقة المعزولة (DMZ)؟', options: ['زيادة سرعة الإنترنت', 'فصل الخوادم العامة لحماية الشبكة الداخلية عند وقوع اختراق', 'تقليل تكلفة الكهرباء', 'منع رسائل البريد المزعجة'], answer: 1, explain: 'عزل الخوادم العامة يمنع المهاجم من القفز مباشرة إلى البيانات السرية في الشبكة الداخلية.' },
+                            { q: 'ما المبدأ الذي يميز نهج انعدام الثقة (Zero Trust)؟', options: ['الثقة بكل الأجهزة داخل المكتب', 'التحقق من الهوية والصلاحيات في كل عملية وصول', 'الاستغناء عن كلمات المرور', 'الاعتماد على جدار حماية واحد فقط'], answer: 1, explain: 'انعدام الثقة يفترض أن التهديد قد يكون داخلياً أيضاً لذا يتحقق من كل طلب.' }
+                        ]
+                    },
+                    {
+                        id: '2-3',
+                        code: 'الدرس 2-3',
+                        title: 'الاستجابة للحوادث وإدارة المخاطر',
+                        pages: 'صفحة 44 - 49',
+                        coreIdea: 'عند وقوع هجوم أو حادث أمني نتصرف بهدوء وتنظيم عبر 6 مراحل متتابعة، وللوقاية نحدد أولويات معالجة المخاطر وفق المعادلة: $\\text{المخاطرة} = \\text{التأثير} \\times \\text{الاحتمالية}$.',
+                        summary: [
+                            {
+                                title: 'ما هو الحادث الأمني (Security Incident)؟',
+                                bullets: [
+                                    '<strong>التعريف:</strong> هو أي حدث فعلي يهدد أو يؤثر سلباً على <strong>مثلث أمن المعلومات (CIA)</strong>: <em>السرية</em> (مثل تسرب بيانات)، <em>السلامة</em> (مثل التلاعب بملفات)، أو <em>التوافر</em> (مثل انقطاع الخدمة بهجوم حجب الخدمة).'
+                                ]
+                            },
+                            {
+                                title: 'المراحل الست للاستجابة للحوادث الأمنية',
+                                bullets: [
+                                    '<strong>1. التحضير (Preparation):</strong> تجهيز الخطط والأدوات وتدريب الفريق قبل وقوع الحادث.',
+                                    '<strong>2. الاكتشاف (Detection):</strong> رصد الحادث والتأكد من وجوده عبر التنبيهات والمراقبة.',
+                                    '<strong>3. الاحتواء (Containment):</strong> عزل الجهاز أو الجزء المصاب فوراً لوقف انتشار الضرر.',
+                                    '<strong>4. الاستئصال (Eradication):</strong> إزالة سبب المشكلة جذرياً (مثل حذف البرمجية الخبيثة وسد الثغرة).',
+                                    '<strong>5. الاستعادة (Recovery):</strong> إعادة الأنظمة والبيانات للعمل الطبيعي بأمان من النسخ الاحتياطية.',
+                                    '<strong>6. الدروس المستفادة (Lessons Learned):</strong> تحليل ما حدث وتحديث السياسات لمنع تكراره مستقبلاً.'
+                                ]
+                            },
+                            {
+                                title: 'مصفوفة تقييم المخاطر وأولويات المعالجة',
+                                bullets: [
+                                    '<strong>معادلة قياس الخطر:</strong> $\\text{المخاطرة} = \\text{التأثير} \\times \\text{الاحتمالية}$.',
+                                    '<strong>تحديد الأولويات:</strong> تُعطى الأولوية القصوى دائماً للمخاطر ذات <em>التأثير المرتفع</em> و<em>الاحتمالية المرتفعة</em> معاً، تليها المخاطر المتوسطة، ثم المنخفضة.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'دورة المراحل الست للاستجابة للحوادث',
+                            type: 'flow',
+                            steps: [
+                                { label: '1. التحضير', desc: 'الخطط والتدريب المسبق' },
+                                { label: '2. الاكتشاف', desc: 'رصد وتأكيد الحادث' },
+                                { label: '3. الاحتواء', desc: 'عزل المصاب ووقف الانتشار' },
+                                { label: '4. الاستئصال', desc: 'إزالة السبب والثغرة' },
+                                { label: '5. الاستعادة', desc: 'إرجاع الخدمة لوضعها الطبيعي' },
+                                { label: '6. الدروس المستفادة', desc: 'التحسين لمنع التكرار' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'الاحتواء', def: 'عزل الجزء المتأثر من الشبكة فوراً للحد من انتشار الضرر.' },
+                            { term: 'الاستئصال', def: 'إزالة التهديد ومسبباته مثل البرمجيات الخبيثة وسد الثغرات.' },
+                            { term: 'التأثير × الاحتمالية', def: 'المعادلة المبسطة لقياس درجة الخطر وتحديد أولويات المعالجة.' }
+                        ],
+                        quiz: [
+                            { q: 'ما المرحلة التي تأتي مباشرة بعد "الاحتواء" في الاستجابة للحوادث الأمنية؟', options: ['التحضير', 'الاكتشاف', 'الاستئصال', 'الدروس المستفادة'], answer: 2, explain: 'بعد عزل الضرر (الاحتواء) نزيل مسبب المشكلة (الاستئصال).' },
+                            { q: 'وفق مصفوفة المخاطر، أي المخاطر يجب أن تُعالج أولاً؟', options: ['تأثير منخفض واحتمالية منخفضة', 'تأثير مرتفع واحتمالية مرتفعة', 'تأثير منخفض واحتمالية مرتفعة فقط', 'معالجتها بشكل عشوائي'], answer: 1, explain: 'المخاطرة = التأثير × الاحتمالية، لذا المرتفع × المرتفع هو الأولوية القصوى.' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'unit-3',
+                number: 'الوحدة الثالثة',
+                title: 'تطبيقات الويب',
+                desc: 'افهم كيف تعمل المواقع وتطبيقات الويب من الداخل، وطرق الاتصال، وأساسيات الواجهة الأمامية.',
+                gradient: 'from-violet-600 to-purple-500',
+                icon: '🌐',
+                lessons: [
+                    {
+                        id: '3-1',
+                        code: 'الدرس 3-1',
+                        title: 'البنية العامة لتطبيقات الويب',
+                        pages: 'صفحة 50 - 55',
+                        coreIdea: 'يُبنى أي تطبيق ويب حديث من ثلاث طبقات متعاونة ومنفصلة الأدوار: الواجهة الأمامية (العرض والتفاعل)، الواجهة الخلفية (المعالجة والمنطق)، وقاعدة البيانات (التخزين الدائم).',
+                        summary: [
+                            {
+                                title: 'الطبقات الثلاث الأساسية لتطبيق الويب',
+                                bullets: [
+                                    '<strong>1. الواجهة الأمامية (Frontend):</strong> هي الجزء الذي يعمل داخل متصفح المستخدم، ويشمل كل ما يراه ويتفاعل معه (الأزرار، القوائم، الصور، نماذج الإدخال).',
+                                    '<strong>2. الواجهة الخلفية (Backend):</strong> تعمل على الخادم (Server) بعيداً عن عين المستخدم، وتقوم بمعالجة الطلبات، وتطبيق قواعد التطبيق، والتحقق من الصلاحيات، وحساب الفواتير.',
+                                    '<strong>3. قاعدة البيانات (Database):</strong> نظام منظم مخصص لتخزين البيانات بشكل دائم (مثل حسابات المستخدمين، المنتجات، سجل الطلبات) وإرجاعها بسرعة عند طلبها.'
+                                ]
+                            },
+                            {
+                                title: 'تتبع مثال واقعي: البحث عن منتج في متجر إلكتروني',
+                                bullets: [
+                                    '<strong>الخطوة 1:</strong> يكتب المستخدم اسم المنتج في مربع البحث بالواجهة الأمامية.',
+                                    '<strong>الخطوة 2:</strong> تُرسل الواجهة الأمامية طلب البحث عبر الإنترنت إلى الواجهة الخلفية على الخادم.',
+                                    '<strong>الخطوة 3:</strong> تستعلم الواجهة الخلفية من قاعدة البيانات عن المنتجات المطابقة.',
+                                    '<strong>الخطوة 4:</strong> تعيد قاعدة البيانات النتائج إلى الواجهة الخلفية لمعالجتها وتنسيقها.',
+                                    '<strong>الخطوة 5:</strong> ترسل الواجهة الخلفية النتائج إلى الواجهة الأمامية لتظهر للمستخدم على الشاشة.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'تدفق البيانات بين طبقات تطبيق الويب',
+                            type: 'flow',
+                            steps: [
+                                { label: 'الواجهة الأمامية (Frontend)', desc: 'المتصفح: استقبال مدخلات المستخدم وعرض النتائج' },
+                                { label: 'الواجهة الخلفية (Backend)', desc: 'الخادم: معالجة الطلبات وتنفيذ القواعد' },
+                                { label: 'قاعدة البيانات (Database)', desc: 'التخزين الدائم وإدارة البيانات' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'الواجهة الأمامية', def: 'الشاشة والعناصر التي يراها المستخدم ويتفاعل معها داخل المتصفح.' },
+                            { term: 'الواجهة الخلفية', def: 'الجزء الخفي الذي يعمل على الخادم لمعالجة الطلبات وقواعد العمل.' },
+                            { term: 'قاعدة البيانات', def: 'نظام ينظم البيانات ويخزنها بشكل دائم لإدارتها واسترجاعها.' }
+                        ],
+                        quiz: [
+                            { q: 'أي طبقة مسؤولة عن التحقق من رصيد المخزون وإتمام عملية الدفع؟', options: ['الواجهة الأمامية', 'الواجهة الخلفية', 'قاعدة البيانات', 'شاشة الهاتف'], answer: 1, explain: 'العمليات الحساسة وقواعد العمل تتم في الواجهة الخلفية على الخادم.' },
+                            { q: 'أين يُخزّن سجل طلبات العملاء وبيانات المنتجات بشكل دائم؟', options: ['قاعدة البيانات', 'الواجهة الأمامية', 'زر البحث', 'جدار الحماية'], answer: 0, explain: 'قاعدة البيانات هي المسؤولة عن التخزين الدائم والمنظم للبيانات.' }
+                        ]
+                    },
+                    {
+                        id: '3-2',
+                        code: 'الدرس 3-2',
+                        title: 'طرق الاتصال في تطبيقات الويب',
+                        pages: 'صفحة 56 - 61',
+                        coreIdea: 'يتواصل العميل (المتصفح) مع الخادم عبر نموذج الطلب والاستجابة وفق قواعد HTTP/HTTPS، باستخدام طرق مثل GET وPOST ورموز حالة، وتتبادل البرمجيات البيانات عبر API بصيغة JSON.',
+                        summary: [
+                            {
+                                title: 'نموذج العميل والخادم وطرق الطلب (GET vs POST)',
+                                bullets: [
+                                    '<strong>طريقة GET:</strong> تُستخدم <strong>لطلب البيانات وجلبها</strong> وعرض صفحات الويب (تظهر البيانات غالباً في رابط الصفحة URL).',
+                                    '<strong>طريقة POST:</strong> تُستخدم <strong>لإرسال البيانات</strong> إلى الخادم لمعالجتها أو حفظها (مثل بيانات تسجيل الدخول ونماذج التواصل، وتكون مخفية في جسم الطلب).'
+                                ]
+                            },
+                            {
+                                title: 'رموز حالة HTTP الشائعة',
+                                bullets: [
+                                    '<strong>200 OK:</strong> تم استلام الطلب ومعالجته بنجاح.',
+                                    '<strong>404 Not Found:</strong> المورد أو الصفحة المطلوبة غير موجودة على الخادم.',
+                                    '<strong>500 Internal Server Error:</strong> حدث خطأ داخلي في الخادم نفسه أثناء معالجة الطلب.'
+                                ]
+                            },
+                            {
+                                title: 'واجهات برمجة التطبيقات (API) وصيغة JSON',
+                                bullets: [
+                                    '<strong>API:</strong> هي مجموعة قواعد ووسيط يسمح لبرنامج بطلب بيانات أو خدمات من برنامج آخر (مثل تطبيق طقس يطلب الحرارة من خدمة أرصاد جوية).',
+                                    '<strong>JSON:</strong> صيغة نصية مهيكلة وخفيفة الوزن (تعتمد على أزواج: <code>"مفتاح": "قيمة"</code>) سهلة القراءة للإنسان والحاسوب، وتُعد المعيار الأشهر لتبادل البيانات عبر API.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'مقارنة رموز حالة HTTP وطرق الطلب',
+                            type: 'table',
+                            headers: ['العنصر', 'الاستخدام / المعنى', 'مثال عملي'],
+                            rows: [
+                                ['GET', 'طلب وجلب بيانات من الخادم', 'فتح صفحة مقال أو البحث عن منتج'],
+                                ['POST', 'إرسال بيانات للمعالجة أو الحفظ', 'تسجيل الدخول أو إرسال نموذج تواصل'],
+                                ['200', 'نجاح معالجة الطلب', 'ظهور الصفحة المطلوبة بشكل طبيعي'],
+                                ['404', 'الصفحة أو المورد غير موجود', 'كتابة رابط خاطئ أو محذوف'],
+                                ['500', 'خطأ داخلي في الخادم', 'عطل برمجي مؤقت في الواجهة الخلفية']
+                            ]
+                        },
+                        terms: [
+                            { term: 'GET vs POST', def: 'GET لجلب وعرض البيانات، بينما POST لإرسال البيانات للمعالجة والحفظ.' },
+                            { term: '404', def: 'رمز حالة HTTP يعني أن المورد المطلوب غير موجود.' },
+                            { term: 'API', def: 'واجهة برمجة تطبيقات تتيح تبادل البيانات والخدمات بين البرمجيات.' },
+                            { term: 'JSON', def: 'صيغة نصية مهيكلة شائعة لتبادل البيانات بين العميل والخادم.' }
+                        ],
+                        quiz: [
+                            { q: 'ما رمز حالة HTTP الذي يظهر عندما تكتب رابط صفحة غير موجودة؟', options: ['200', '404', '500', '301'], answer: 1, explain: 'الرمز 404 يعني Not Found (غير موجود).' },
+                            { q: 'أي طريقة طلب HTTP هي الأنسب والأكثر أماناً لإرسال كلمة المرور عند تسجيل الدخول؟', options: ['GET', 'POST', 'JSON', 'HTML'], answer: 1, explain: 'POST ترسل البيانات في جسم الطلب بدلاً من إظهارها في رابط المتصفح.' }
+                        ]
+                    },
+                    {
+                        id: '3-3',
+                        code: 'الدرس 3-3',
+                        title: 'أساسيات تقنية الواجهة الأمامية',
+                        pages: 'صفحة 62 - 67',
+                        coreIdea: 'تُبنى صفحة الويب من ثلاث لغات متكاملة: HTML (الهيكل والمحتوى)، CSS (المظهر والتنسيق)، وJavaScript (التفاعل والسلوك)، وتُعزّز بالتصميم المتجاوب وأطر العمل.',
+                        summary: [
+                            {
+                                title: 'ثلاثي الويب الأساسي (التشبيه بالمبنى)',
+                                bullets: [
+                                    '<strong>HTML (الهيكل والمحتوى):</strong> مثل هيكل المبنى وجدرانه، تحدد العناوين والفقرات والصور والروابط.',
+                                    '<strong>CSS (المظهر والتنسيق):</strong> مثل الدهان والديكور، تتحكم في الألوان والخطوط والمسافات وتوزيع العناصر.',
+                                    '<strong>JavaScript (السلوك والتفاعل):</strong> مثل الكهرباء والأجهزة الذكية، تضيف التفاعل مثل تحديث جزء من الشاشة عند الضغط على زر أو التحقق من نموذج.'
+                                ]
+                            },
+                            {
+                                title: 'HTML الدلالية (Semantic HTML) والتصميم المتجاوب',
+                                bullets: [
+                                    '<strong>HTML الدلالية:</strong> استخدام وسوم تصف معنى المحتوى بوضوح مثل <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> بدلاً من الاعتماد الكلي على <code>&lt;div&gt;</code>. وهذا يحسّن <strong>إمكانية الوصول</strong> (قارئات الشاشة) و<strong>تحسين محركات البحث (SEO)</strong>.',
+                                    '<strong>التصميم المتجاوب (Responsive Design):</strong> أسلوب يجعل تخطيط الصفحة يتكيف تلقائياً ليعمل بشكل مريح وواضح على الهواتف الذكية والأجهزة اللوحية وشاشات الكمبيوتر.'
+                                ]
+                            },
+                            {
+                                title: 'أطر العمل والمكتبات الحديثة',
+                                bullets: [
+                                    'بدلاً من كتابة كل شيء من الصفر، يستخدم المطورون مكتبات وأطر عمل توفر مكونات جاهزة لتسريع التطوير، ومن أشهرها: <strong>React</strong> (مكتبة لبناء واجهات المستخدم)، و<strong>Vue</strong>، و<strong>Next.js</strong>.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'دور كل تقنية في بناء الواجهة الأمامية',
+                            type: 'table',
+                            headers: ['التقنية', 'التشبيه', 'الوظيفة الفعلية'],
+                            rows: [
+                                ['HTML', 'هيكل المبنى', 'بناء المحتوى (عناوين، نصوص، صور، روابط)'],
+                                ['CSS', 'الديكور والألوان', 'التنسيق، الألوان، الخطوط، والتجاوب'],
+                                ['JavaScript', 'الكهرباء والحركة', 'التفاعل، التحقق من المدخلات، وتحديث الصفحة']
+                            ]
+                        },
+                        terms: [
+                            { term: 'HTML / CSS / JS', def: 'البنية والمحتوى / المظهر والتنسيق / السلوك والتفاعل.' },
+                            { term: 'التصميم المتجاوب', def: 'ضبط تخطيط الصفحة تلقائياً ليناسب جميع أحجام الشاشات.' },
+                            { term: 'إطار العمل', def: 'بنية جاهزة توفر مكونات وأدوات لتسريع وتنظيم تطوير التطبيقات.' }
+                        ],
+                        quiz: [
+                            { q: 'أي تقنية تُستخدم لإضافة التفاعل وتحديث محتوى الشاشة عند الضغط على زر؟', options: ['HTML', 'CSS', 'JavaScript', 'SEO'], answer: 2, explain: 'JavaScript هي اللغة المسؤولة عن السلوك والتفاعل في الواجهة الأمامية.' },
+                            { q: 'ما الفائدة من استخدام وسوم HTML الدلالية مثل <header> و <nav>؟', options: ['إضافة ألوان للموقع', 'مساعدة قارئات الشاشة ومحركات البحث على فهم بنية الصفحة', 'تشفير كلمات المرور', 'إلغاء الحاجة إلى CSS'], answer: 1, explain: 'الوسوم الدلالية تحسّن الوصولية (Accessibility) ومحركات البحث (SEO).' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'unit-4',
+                number: 'الوحدة الرابعة',
+                title: 'تصميم الويب والوسائط',
+                desc: 'تعلم اختيار الوسيلة المناسبة، وتصميم تجربة المستخدم ومبادئ CRAP، وتقييم المواقع وتحسينها تكرارياً.',
+                gradient: 'from-amber-500 to-orange-500',
+                icon: '🎨',
+                lessons: [
+                    {
+                        id: '4-1',
+                        code: 'الدرس 4-1',
+                        title: 'أنواع الوسائط وخصائصها',
+                        pages: 'صفحة 68 - 73',
+                        coreIdea: 'لا توجد وسيلة إعلامية واحدة مثالية لكل هدف؛ بل يجب اختيار الوسيلة أو الجمع بين عدة وسائل (تكامل الوسائط) بناءً على الغرض وخصائص الجمهور المستهدف.',
+                        summary: [
+                            {
+                                title: 'مقارنة خصائص الوسائط التقليدية والرقمية',
+                                bullets: [
+                                    '<strong>التلفزيون:</strong> يصل لجمهور كبير جداً بصوت وصورة، لكنه <em>اتجاه واحد</em> (من المرسل للمستقبل فقط).',
+                                    '<strong>الراديو:</strong> مناسب للاستماع أثناء التنقل والقيادة، لكنه يقتصر على الصوت.',
+                                    '<strong>الصحيفة المطبوعة:</strong> يمكن قراءتها دون اتصال بالإنترنت وبتفصيل، لكن لا يمكن تحديثها بعد الطباعة.',
+                                    '<strong>الموقع الإلكتروني:</strong> يجمع النص والصوت والصورة والفيديو، قابل للتحديث في أي لحظة، ويدعم التفاعل <em>ثنائي الاتجاه</em>.',
+                                    '<strong>وسائل التواصل الاجتماعي:</strong> تتميز بسرعة الانتشار والمشاركة اللحظية والتفاعل المباشر مع الجمهور.'
+                                ]
+                            },
+                            {
+                                title: 'نقاط القوة والقيود الخاصة بالمواقع الإلكترونية',
+                                bullets: [
+                                    '<strong>نقاط القوة:</strong> تنوع المحتوى (وسائط متعددة)، إمكانية التحديث المستمر، التفاعل عبر النماذج والبحث، والوصول العالمي.',
+                                    '<strong>القيود:</strong> تحتاج عادةً لاتصال بالإنترنت، كما أن المستخدم يجب أن يبادر بفتح الموقع أو البحث عنه للوصول إلى المحتوى.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'مقارنة اتجاه التواصل بين الوسائط',
+                            type: 'table',
+                            headers: ['الوسيلة', 'اتجاه التواصل', 'أبرز ميزة'],
+                            rows: [
+                                ['التلفزيون والصحيفة', 'اتجاه واحد', 'جمهور واسع أو قراءة دون إنترنت'],
+                                ['الموقع الإلكتروني', 'اتجاهان (تفاعلي)', 'تنظيم تفصيلي وتحديث مستمر'],
+                                ['وسائل التواصل', 'اتجاهان (تفاعلي)', 'سرعة الانتشار والمشاركة اللحظية']
+                            ]
+                        },
+                        terms: [
+                            { term: 'اتجاه واحد', def: 'تدفق المعلومات من المرسل إلى المستقبل فقط (كالتلفزيون والصحيفة).' },
+                            { term: 'اتجاهان', def: 'يتيح للمستخدمين التفاعل والرد والمشاركة (كالمواقع ووسائل التواصل).' }
+                        ],
+                        quiz: [
+                            { q: 'ما الوسيلة الأنسب لتقديم معلومات تفصيلية منظمة مع إمكانية تحديثها في أي وقت؟', options: ['التلفزيون', 'الراديو', 'الموقع الإلكتروني', 'الصحيفة الورقية'], answer: 2, explain: 'الموقع الإلكتروني يتيح التنظيم العميق والتحديث الفوري في أي وقت.' },
+                            { q: 'أي مما يلي يُعد من قيود المواقع الإلكترونية؟', options: ['لا تدعم الصور', 'الحاجة عادةً لاتصال بالإنترنت', 'لا يمكن تحديثها', 'لا تدعم النصوص'], answer: 1, explain: 'تتطلب المواقع عادةً اتصالاً بالإنترنت لفتحها والتفاعل معها.' }
+                        ]
+                    },
+                    {
+                        id: '4-2',
+                        code: 'الدرس 4-2',
+                        title: 'تصميم المعلومات وتجربة المستخدم للمواقع',
+                        pages: 'صفحة 74 - 80',
+                        coreIdea: 'يبدأ التصميم الناجح من المستخدم نفسه (UCD): نحدد احتياجاته بشخصية مستخدم (Persona)، نرسم مخططاً هيكلياً (Wireframe) للأولويات، ونطبق مبادئ التصميم الأربعة (CRAP).',
+                        summary: [
+                            {
+                                title: 'أدوات التخطيط المتمحور حول المستخدم (UCD)',
+                                bullets: [
+                                    '<strong>شخصية المستخدم (Persona):</strong> ملف نموذجي يلخص نوع الجمهور المستهدف وأهدافه واحتياجاته ومشكلاته.',
+                                    '<strong>المخطط الهيكلي (Wireframe):</strong> رسم أولي بسيط (بالأبيض والأسود غالباً) يحدد أماكن العناصر وأولويات المعلومات <em>قبل</em> الانشغال باختيار الألوان والخطوط.'
+                                ]
+                            },
+                            {
+                                title: 'مبادئ CRAP الأربعة لتصميم واجهات واضحة',
+                                bullets: [
+                                    '<strong>1. التباين (Contrast):</strong> إبراز العناصر المهمة (مثل زر الشراء أو العناوين) من خلال فرق واضح في الحجم أو اللون أو الوزن.',
+                                    '<strong>2. التكرار (Repetition):</strong> توحيد الأنماط والألوان والخطوط عبر جميع صفحات الموقع لتحقيق الاتساق وسهولة الفهم.',
+                                    '<strong>3. المحاذاة (Alignment):</strong> ترتيب العناصر على خطوط أساس وهمية مشتركة لكي يبدو التصميم منظماً ومتماسكاً.',
+                                    '<strong>4. التقارب (Proximity):</strong> تجميع العناصر المرتبطة معاً في مسافة قريبة (مثل وضع صورة المنتج واسمه وسعره معاً) وإبعادها عن العناصر غير المرتبطة.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'مبادئ CRAP الأربعة للتصميم البصري',
+                            type: 'flow',
+                            steps: [
+                                { label: 'C - التباين (Contrast)', desc: 'إبراز العناصر المهمة' },
+                                { label: 'R - التكرار (Repetition)', desc: 'توحيد النمط والاتساق' },
+                                { label: 'A - المحاذاة (Alignment)', desc: 'ترتيب على خط أساس مشترك' },
+                                { label: 'P - التقارب (Proximity)', desc: 'تجميع العناصر المرتبطة معاً' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'Wireframe', def: 'مخطط هيكلي أولي لتحديد أماكن العناصر وأولوياتها قبل الألوان.' },
+                            { term: 'CRAP', def: 'اختصار لمبادئ: التباين، التكرار، المحاذاة، التقارب.' },
+                            { term: 'UCD', def: 'التصميم المتمحور حول احتياجات وتجربة المستخدم.' }
+                        ],
+                        quiz: [
+                            { q: 'وضع صورة المنتج واسمه وسعره بالقرب من بعضها يطبق مبدأ:', options: ['التباين', 'التكرار', 'المحاذاة', 'التقارب (Proximity)'], answer: 3, explain: 'التقارب يعني جمع العناصر المرتبطة معاً لتسهيل فهم علاقتها بصرياً.' },
+                            { q: 'لماذا يُرسم المخطط الهيكلي (Wireframe) قبل اختيار الألوان والخطوط؟', options: ['للتركيز على ترتيب وأولوية المعلومات وتجربة المستخدم أولاً', 'لإخفاء المحتوى', 'لزيادة سرعة الإنترنت', 'لتقليل حجم الصور'], answer: 0, explain: 'يساعد Wireframe على ضبط الهيكل والتدفق قبل الدخول في التفاصيل الجمالية.' }
+                        ]
+                    },
+                    {
+                        id: '4-3',
+                        code: 'الدرس 4-3',
+                        title: 'أساليب تقييم المواقع الإلكترونية',
+                        pages: 'صفحة 81 - 86',
+                        coreIdea: 'لتقييم أي موقع بدقة، يجب الجمع بين التقييم الكمي (الذي يجيب عن "كم" بالأرقام مثل PV وCVR) والتقييم النوعي (الذي يجيب عن "لماذا" عبر آراء وملاحظات المستخدمين).',
+                        summary: [
+                            {
+                                title: 'التقييم النوعي مقابل التقييم الكمي',
+                                bullets: [
+                                    '<strong>التقييم النوعي (Qualitative):</strong> يركز على فهم تجربة المستخدم وأسباب سلوكه (مثل: <em>اختبار قابلية الاستخدام</em>، <em>المقابلات</em>، و<em>التقييم الإرشادي</em> بواسطة الخبراء).',
+                                    '<strong>التقييم الكمي (Quantitative):</strong> يركز على قياس سلوك المستخدمين بالأرقام والإحصاءات الدقيقة (مثل: <em>تحليلات الويب</em> و<em>اختبار A/B</em>).'
+                                ]
+                            },
+                            {
+                                title: 'أهم مؤشرات تحليلات الويب (Web Analytics)',
+                                bullets: [
+                                    '<strong>PV (Page Views):</strong> إجمالي عدد مرات مشاهدة الصفحة.',
+                                    '<strong>معدل الارتداد (Bounce Rate):</strong> نسبة الزوار الذين غادروا الموقع فوراً دون تفاعل، ويُعد مؤشراً لضعف الملاءمة أو التفاعل.',
+                                    '<strong>معدل التحويل (CVR):</strong> نسبة المستخدمين الذين أكملوا هدفاً محدداً ومطلوباً (مثل إتمام الشراء أو التسجيل في النشرة).'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'الفرق بين التقييم الكمي والنوعي',
+                            type: 'table',
+                            headers: ['النوع', 'السؤال الذي يجيب عنه', 'أبرز الطرق / المؤشرات'],
+                            rows: [
+                                ['تقييم كمي', 'كم؟ (أرقام وإحصاءات)', 'تحليلات الويب (PV, CVR)، اختبار A/B'],
+                                ['تقييم نوعي', 'لماذا؟ (أسباب وتجربة)', 'المقابلات، اختبار قابلية الاستخدام، التقييم الإرشادي']
+                            ]
+                        },
+                        terms: [
+                            { term: 'PV', def: 'إجمالي عدد مرات مشاهدة الصفحة.' },
+                            { term: 'CVR', def: 'معدل التحويل: نسبة من حققوا الإجراء المستهدف كالشراء أو التسجيل.' },
+                            { term: 'التقييم الإرشادي', def: 'مراجعة الخبراء لواجهة الموقع وفق قواعد التصميم العملية.' }
+                        ],
+                        quiz: [
+                            { q: 'ما المؤشر الذي يقيس نسبة المستخدمين الذين أكملوا هدفاً محدداً مثل الشراء؟', options: ['PV', 'CVR', 'HTML', 'DMZ'], answer: 1, explain: 'CVR هو معدل التحويل (Conversion Rate).' },
+                            { q: 'أي مما يلي يُعد من أساليب التقييم النوعي للمواقع؟', options: ['عدّ المشاهدات PV', 'اختبار A/B', 'المقابلات واختبار قابلية الاستخدام', 'تحليلات الويب الرقمية'], answer: 2, explain: 'المقابلات واختبار قابلية الاستخدام يفهمان تجربة المستخدم وسبب سلوكه.' }
+                        ]
+                    },
+                    {
+                        id: '4-4',
+                        code: 'الدرس 4-4',
+                        title: 'عملية التحسين التكراري للمواقع',
+                        pages: 'صفحة 87 - 92',
+                        coreIdea: 'لا يُبنى موقع مثالي من المحاولة الأولى؛ بل يتحسن باستمرار عبر دورات تكرارية مثل PDCA، والتفكير التصميمي، واختبار A/B المبني على بيانات حقيقية.',
+                        summary: [
+                            {
+                                title: 'دورة PDCA للتحسين المستمر',
+                                bullets: [
+                                    '<strong>1. خطط (Plan):</strong> حدد المشكلة والهدف وخطة التغيير.',
+                                    '<strong>2. نفذ (Do):</strong> طبق التغيير فعلياً على نطاق محدد.',
+                                    '<strong>3. تحقق (Check):</strong> قس النتائج باستخدام البيانات وقارنها بالهدف.',
+                                    '<strong>4. تصرف (Act):</strong> اعتمد التغيير إذا نجح، أو عدّل الخطة وابدأ دورة جديدة.'
+                                ]
+                            },
+                            {
+                                title: 'خطوات التفكير التصميمي الخمس (Design Thinking)',
+                                bullets: [
+                                    '<strong>التعاطف (Empathize):</strong> فهم المستخدمين واحتياجاتهم الحقيقية.',
+                                    '<strong>التعريف (Define):</strong> صياغة المشكلة بوضوح.',
+                                    '<strong>توليد الأفكار (Ideate):</strong> اقتراح أكبر عدد من الحلول المبتكرة.',
+                                    '<strong>النموذج الأولي (Prototype):</strong> بناء نسخة تجريبية بسيطة وسريعة.',
+                                    '<strong>الاختبار (Test):</strong> تجربة النموذج مع المستخدمين وجمع الملاحظات.'
+                                ]
+                            },
+                            {
+                                title: 'قواعد إجراء اختبار A/B بنجاح',
+                                bullets: [
+                                    'مقارنة نسختين (A و B) بفرق <strong>واحد محدد وواضح</strong> (مثل لون زر الشراء فقط) حتى نستطيع عزل أثر هذا التغيير بدقة.',
+                                    'تحديد مقياس واضح للنجاح (مثل CVR) وجمع عينة كافية من المستخدمين قبل اتخاذ القرار.'
+                                ]
+                            }
+                        ],
+                        visual: {
+                            title: 'حلقة PDCA للتحسين التكراري',
+                            type: 'flow',
+                            steps: [
+                                { label: '1. خطط (Plan)', desc: 'تحديد الهدف وخطة التعديل' },
+                                { label: '2. نفذ (Do)', desc: 'تطبيق التغيير' },
+                                { label: '3. تحقق (Check)', desc: 'قياس النتائج بالبيانات' },
+                                { label: '4. تصرف (Act)', desc: 'اعتماد النجاح أو تعديل الخطة' }
+                            ]
+                        },
+                        terms: [
+                            { term: 'PDCA', def: 'دورة تحسين مستمر: خطط، نفذ، تحقق، تصرف.' },
+                            { term: 'اختبار A/B', def: 'مقارنة نسختين مع مستخدمين فعليين لاتخاذ قرار مبني على البيانات.' }
+                        ],
+                        quiz: [
+                            { q: 'في دورة PDCA، ما الخطوة التي تقابل "قياس النتائج بعد تطبيق التغيير"؟', options: ['خطط (Plan)', 'نفذ (Do)', 'تحقق (Check)', 'تصرف (Act)'], answer: 2, explain: 'Check هي مرحلة التحقق وقياس الأداء مقارنة بالخطة.' },
+                            { q: 'ما الخطأ الذي يجب تجنبه إذا أردت معرفة أثر تغيير معين في اختبار A/B؟', options: ['تحديد مقياس للنجاح', 'تغيير عدة عناصر معاً في نفس الوقت', 'عرض النسختين للمستخدمين', 'جمع عينة كافية'], answer: 1, explain: 'تغيير عدة عناصر معاً يمنعك من معرفة أي عنصر بالضبط هو السبب في النتيجة.' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // حالة التطبيق
+        let completedLessons = JSON.parse(localStorage.getItem('prog_ai_completed') || '[]');
+        let currentUnitId = null;
+        let currentLessonId = null;
+        let allAccordionsOpen = true;
+        let splashDismissed = false;
+        let splashCleanupTimer = null;
+        let orbBurstTimer = null;
+
+        // تشغيل أنيميشن الكرات الأربع المتجهة في أربعة اتجاهات ثم إظهار الوحدات بسرعة وانسيابية
+        function playFourOrbsTransition(onComplete) {
+            clearTimeout(orbBurstTimer);
+            const existingLayer = document.getElementById('four-orbs-layer');
+            if (existingLayer) existingLayer.remove();
+
+            const orbConfigs = [
+                { cls: 'orb-burst-1', bg: 'from-blue-600 to-cyan-500', icon: '🤖', label: 'الوحدة الأولى' },
+                { cls: 'orb-burst-2', bg: 'from-emerald-600 to-teal-500', icon: '🛡️', label: 'الوحدة الثانية' },
+                { cls: 'orb-burst-3', bg: 'from-violet-600 to-purple-500', icon: '🌐', label: 'الوحدة الثالثة' },
+                { cls: 'orb-burst-4', bg: 'from-amber-500 to-orange-500', icon: '🎨', label: 'الوحدة الرابعة' }
+            ];
+
+            const layer = document.createElement('div');
+            layer.id = 'four-orbs-layer';
+            layer.className = 'fixed inset-0 z-[95] pointer-events-none overflow-hidden';
+
+            layer.innerHTML = orbConfigs.map((orb, idx) => `
+                <div class="fixed left-1/2 top-1/2 w-28 h-28 rounded-full bg-gradient-to-br ${orb.bg} shadow-2xl flex items-center justify-center gap-2 text-white border-2 border-white/40 ${orb.cls}" style="z-index: ${20 - idx};">
+                    <span class="text-2xl sm:text-3xl shrink-0">${orb.icon}</span>
+                    <span class="text-xs sm:text-sm font-black whitespace-nowrap opacity-95">${orb.label}</span>
+                </div>
+            `).join('');
+
+            document.body.appendChild(layer);
+
+            if (typeof onComplete === 'function') {
+                setTimeout(onComplete, 480);
+            }
+
+            orbBurstTimer = setTimeout(() => {
+                layer.remove();
+            }, 680);
+        }
+
+        // بناء وإظهار شاشة البداية التفاعلية
+        function showWelcomeSplash() {
+            clearTimeout(splashCleanupTimer);
+            splashDismissed = false;
+
+            const existingSplash = document.getElementById('welcome-splash');
+            if (existingSplash) {
+                existingSplash.remove();
+            }
+
+            const splash = document.createElement('div');
+            splash.id = 'welcome-splash';
+            splash.className = 'fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white px-4 overflow-hidden select-none';
+            splash.innerHTML = `
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl animate-pulse-glow"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl animate-pulse-glow"></div>
+
+                <div class="relative z-10 max-w-xl w-full text-center bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-8 sm:p-11 shadow-2xl fade-in">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-4xl shadow-lg shadow-blue-500/30 animate-float-slow">
+                        🤖
+                    </div>
+
+                    <h2 class="animate-welcome-line text-lg sm:text-2xl font-bold leading-relaxed text-blue-100/95 mb-3">
+                        مرحباً بك في موقع لتعلم البرمجة والذكاء الاصطناعي
+                    </h2>
+
+                    <p class="animate-teacher-line text-3xl sm:text-5xl font-black leading-tight bg-gradient-to-l from-cyan-300 via-white to-blue-200 bg-clip-text text-transparent mb-3">
+                        أستاذ/ خالد طعيمة
+                    </p>
+
+                    <p class="animate-grade-line text-sm sm:text-lg font-extrabold text-blue-200/90 tracking-wide mb-8">
+                        للصف الثاني البكالوريا
+                    </p>
+
+                    <button type="button" onclick="dismissWelcomeSplash()" class="animate-start-cta w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black text-base sm:text-lg shadow-xl shadow-blue-600/30 hover:scale-[1.02] active:scale-[0.99] transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <span>ابدأ التعلم</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                </div>
+            `;
+
+            document.body.prepend(splash);
+        }
+
+        // إعادة فتح شاشة البداية في أي وقت
+        function replayWelcomeSplash() {
+            showWelcomeSplash();
+        }
+
+        // الانتقال من شاشة البداية إلى الوحدات الأربع
+        function dismissWelcomeSplash() {
+            if (splashDismissed) return;
+            splashDismissed = true;
+            clearTimeout(splashCleanupTimer);
+
+            const whiteScreen = document.createElement('div');
+            whiteScreen.id = 'white-canvas-flash';
+            whiteScreen.className = 'fixed inset-0 z-[92] bg-white dark:bg-slate-950 transition-opacity duration-500 pointer-events-none';
+            document.body.appendChild(whiteScreen);
+
+            const splash = document.getElementById('welcome-splash');
+            if (splash) {
+                splash.classList.add('splash-exit');
+                splashCleanupTimer = setTimeout(() => {
+                    splash.remove();
+                }, 320);
+            }
+
+            setTimeout(() => {
+                playFourOrbsTransition(() => {
+                    renderUnits(true);
+                    whiteScreen.style.opacity = '0';
+                    setTimeout(() => whiteScreen.remove(), 500);
+                });
+            }, 180);
+        }
+
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            renderUnits();
+            updateGlobalProgress();
+            showWelcomeSplash();
+        });
+
+        // تبديل الوضع الليلي والنهاري
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // تحديث مؤشر التقدم الكلي
+        function updateGlobalProgress() {
+            const totalLessons = curriculum.reduce((sum, unit) => sum + unit.lessons.length, 0);
+            const completedCount = completedLessons.length;
+            const percent = Math.round((completedCount / totalLessons) * 100) || 0;
+
+            document.getElementById('global-progress-text').textContent = `${percent}%`;
+            document.getElementById('global-progress-bar').style.width = `${percent}%`;
+        }
+
+        // عرض الصفحة الرئيسية (الوحدات)
+        function goHome() {
+            currentUnitId = null;
+            currentLessonId = null;
+            document.getElementById('view-units').classList.remove('hidden');
+            document.getElementById('view-lessons').classList.add('hidden');
+            document.getElementById('view-lesson-detail').classList.add('hidden');
+            document.getElementById('breadcrumb').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            playFourOrbsTransition(() => {
+                renderUnits(true);
+            });
+        }
+
+        // رسم بطاقات الوحدات الجديدة كبطاقات تفاعلية طافية بالأسماء والبيانات الكاملة لكل وحدة
+        function renderUnits(animateEntrance = false) {
+            const grid = document.getElementById('units-grid');
+            grid.innerHTML = '';
+
+            curriculum.forEach((unit, index) => {
+                const doneInUnit = unit.lessons.filter(l => completedLessons.includes(l.id)).length;
+                const unitPercent = Math.round((doneInUnit / unit.lessons.length) * 100) || 0;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `card-hover unit-float-card ${animateEntrance ? 'unit-card-reveal' : ''} text-right rounded-3xl p-6 sm:p-7 bg-gradient-to-br ${unit.gradient} text-white cursor-pointer flex flex-col justify-between relative overflow-hidden group shadow-xl border border-white/25`;
+                card.style.animationDelay = animateEntrance ? '0ms' : `${index * 250}ms`;
+                card.onclick = () => openUnit(unit.id);
+
+                card.innerHTML = `
+                    <div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner border border-white/30 group-hover:scale-105 transition-transform">
+                                    ${unit.icon}
+                                </div>
+                                <div>
+                                    <span class="inline-block text-xs font-extrabold bg-black/20 text-white px-3 py-0.5 rounded-full mb-1">
+                                        ${unit.number}
+                                    </span>
+                                    <h3 class="text-lg sm:text-xl font-black text-white">
+                                        ${unit.title}
+                                    </h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 text-white shrink-0">
+                                ${unit.lessons.length} دروس
+                            </span>
+                        </div>
+                        <p class="text-sm text-white/95 leading-relaxed mb-6">
+                            ${unit.desc}
+                        </p>
+                    </div>
+                    <div class="relative z-10 pt-4 border-t border-white/20">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2">
+                            <span class="text-white/90">الإنجاز: ${doneInUnit} من ${unit.lessons.length} دروس</span>
+                            <span class="text-white font-black">${unitPercent}%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+                            <div class="h-full bg-white rounded-full transition-all duration-500" style="width: ${unitPercent}%"></div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-sm font-black text-white">
+                            <span class="text-xs font-semibold text-white/85">اضغط لفتح الوحدة وبدء التعلم</span>
+                            <span class="inline-flex items-center gap-1 group-hover:-translate-x-1 transition-transform">
+                                <span>دخول الوحدة</span>
+                                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // فتح وحدة معينة وعرض دروسها
+        function openUnit(unitId) {
+            const unit = curriculum.find(u => u.id === unitId);
+            if (!unit) return;
+
+            currentUnitId = unitId;
+            currentLessonId = null;
+
+            document.getElementById('view-units').classList.add('hidden');
+            document.getElementById('view-lesson-detail').classList.add('hidden');
+            document.getElementById('view-lessons').classList.remove('hidden');
+
+            const bc = document.getElementById('breadcrumb');
+            bc.classList.remove('hidden');
+            bc.innerHTML = `
+                <button onclick="goHome()" class="hover:text-blue-600 dark:hover:text-blue-400 font-bold">الرئيسية</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">${unit.number}: ${unit.title}</span>
+            `;
+
+            const banner = document.getElementById('unit-banner');
+            banner.className = `rounded-3xl p-6 sm:p-8 text-white mb-8 shadow-xl relative overflow-hidden bg-gradient-to-l ${unit.gradient}`;
+            document.getElementById('unit-banner-badge').textContent = `${unit.icon} ${unit.number}`;
+            document.getElementById('unit-banner-title').textContent = unit.title;
+            document.getElementById('unit-banner-desc').textContent = unit.desc;
+
+            const grid = document.getElementById('lessons-grid');
+            grid.innerHTML = '';
+
+            unit.lessons.forEach((lesson, idx) => {
+                const isDone = completedLessons.includes(lesson.id);
+                const card = document.createElement('div');
+                card.className = 'card-hover bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 cursor-pointer flex items-center justify-between gap-4 group';
+                card.onclick = () => openLesson(unit.id, lesson.id);
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center font-black text-lg ${isDone ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400' : 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'}">
+                            ${isDone ? '✓' : idx + 1}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-bold text-blue-600 dark:text-blue-400">${lesson.code}</span>
+                                <span class="text-[11px] text-slate-400">• ${lesson.pages}</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                ${lesson.title}
+                            </h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${lesson.coreIdea}</p>
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 rotate-180 shrink-0 group-hover:text-blue-600 group-hover:-translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                `;
+                grid.appendChild(card);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToCurrentUnit() {
+            if (currentUnitId) openUnit(currentUnitId);
+            else goHome();
+        }
+
+        // تبديل التبويبات داخل الدرس
+        function switchLessonTab(tabName) {
+            ['explain', 'visual', 'quiz'].forEach(t => {
+                document.getElementById(`tab-content-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-400';
+            });
+
+            document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0 bg-blue-600 text-white shadow-md shadow-blue-500/20';
+        }
+
+        // فتح أو إغلاق كل محاور الشرح
+        function toggleAllAccordions() {
+            allAccordionsOpen = !allAccordionsOpen;
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                if (allAccordionsOpen) item.classList.add('open');
+                else item.classList.remove('open');
+            });
+        }
+
+        // فتح درس معين
+        function openLesson(unitId, lessonId) {
+            const unit = curriculum.find(u => u.id === unitId);
+            if (!unit) return;
+            const lessonIndex = unit.lessons.findIndex(l => l.id === lessonId);
+            const lesson = unit.lessons[lessonIndex];
+            if (!lesson) return;
+
+            currentUnitId = unitId;
+            currentLessonId = lessonId;
+            allAccordionsOpen = true;
+
+            document.getElementById('view-units').classList.add('hidden');
+            document.getElementById('view-lessons').classList.add('hidden');
+            document.getElementById('view-lesson-detail').classList.remove('hidden');
+            switchLessonTab('explain');
+
+            const bc = document.getElementById('breadcrumb');
+            bc.classList.remove('hidden');
+            bc.innerHTML = `
+                <button onclick="goHome()" class="hover:text-blue-600 dark:hover:text-blue-400 font-bold">الرئيسية</button>
+                <span>/</span>
+                <button onclick="openUnit('${unit.id}')" class="hover:text-blue-600 dark:hover:text-blue-400 font-bold">${unit.number}</button>
+                <span>/</span>
+                <span class="text-slate-900 dark:text-white font-bold">${lesson.code}</span>
+            `;
+
+            document.getElementById('lesson-code-badge').textContent = `${lesson.code} • ${lesson.pages}`;
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-core-idea').textContent = lesson.coreIdea;
+
+            updateCompleteButton();
+
+            // 1) رسم محاور الشرح التفصيلية (أكورديون تفاعلي)
+            const summaryContainer = document.getElementById('lesson-summary-points');
+            summaryContainer.innerHTML = '';
+            lesson.summary.forEach((point, i) => {
+                const div = document.createElement('div');
+                div.className = 'accordion-item open bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden';
+
+                const bulletsHtml = point.bullets.map(b => `
+                    <li class="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2.5 shrink-0"></span>
+                        <span>${b}</span>
+                    </li>
+                `).join('');
+
+                const noteHtml = point.note ? `
+                    <div class="mt-4 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                        <span class="text-base leading-none">⭐</span>
+                        <span><strong>ملاحظة هامة:</strong> ${point.note}</span>
+                    </div>
+                ` : '';
+
+                div.innerHTML = `
+                    <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full p-5 flex items-center justify-between gap-3 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                            <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">${point.title}</h4>
+                        </div>
+                        <svg class="accordion-arrow w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                            <ul class="space-y-3 mt-3">${bulletsHtml}</ul>
+                            ${noteHtml}
+                        </div>
+                    </div>
+                `;
+                summaryContainer.appendChild(div);
+            });
+
+            // 2) رسم المقارنات والمخططات البصرية
+            renderVisualSection(lesson.visual);
+
+            // 3) رسم بطاقات المصطلحات القابلة للقلب (Flashcards)
+            const termsContainer = document.getElementById('lesson-terms');
+            termsContainer.innerHTML = '';
+            lesson.terms.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'flashcard h-24 cursor-pointer perspective';
+                card.onclick = () => card.classList.toggle('flipped');
+                card.innerHTML = `
+                    <div class="flashcard-inner relative w-full h-full">
+                        <div class="flashcard-front absolute inset-0 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex flex-col items-center justify-center text-center">
+                            <p class="font-extrabold text-amber-900 dark:text-amber-300 text-sm">${t.term}</p>
+                            <span class="text-[10px] text-amber-700/70 dark:text-amber-400/70 mt-1">اضغط لإظهار التعريف</span>
+                        </div>
+                        <div class="flashcard-back absolute inset-0 p-3 rounded-xl bg-blue-600 text-white flex items-center justify-center text-center overflow-y-auto">
+                            <p class="text-xs leading-relaxed font-semibold">${t.def}</p>
+                        </div>
+                    </div>
+                `;
+                termsContainer.appendChild(card);
+            });
+
+            // 4) رسم الاختبار السريع مع التفسير
+            renderQuiz(lesson.quiz);
+
+            // زر الدرس التالي
+            const nextBtn = document.getElementById('next-lesson-btn');
+            if (lessonIndex < unit.lessons.length - 1) {
+                const nextLesson = unit.lessons[lessonIndex + 1];
+                nextBtn.classList.remove('hidden');
+                nextBtn.onclick = () => openLesson(unit.id, nextLesson.id);
+                nextBtn.querySelector('span').textContent = `التالي: ${nextLesson.code}`;
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // رسم الجداول أو المخططات التوضيحية
+        function renderVisualSection(visual) {
+            const container = document.getElementById('lesson-visual-container');
+            container.innerHTML = '';
+            if (!visual) {
+                container.innerHTML = '<div class="p-6 text-center text-slate-500">لا توجد مخططات إضافية لهذا الدرس.</div>';
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm';
+
+            if (visual.type === 'table') {
+                const headers = visual.headers.map(h => `<th class="p-3.5 text-right text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800">${h}</th>`).join('');
+                const rows = visual.rows.map(r => `
+                    <tr class="border-t border-slate-100 dark:border-slate-800 hover:bg-blue-50/40 dark:hover:bg-slate-800/40 transition-colors">
+                        ${r.map((cell, idx) => `<td class="p-3.5 text-xs sm:text-sm ${idx === 0 ? 'font-bold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-300'}">${cell}</td>`).join('')}
+                    </tr>
+                `).join('');
+
+                wrapper.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span>📊</span> ${visual.title}
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <table class="w-full border-collapse">
+                            <thead><tr>${headers}</tr></thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (visual.type === 'flow') {
+                const stepsHtml = visual.steps.map((s, idx) => `
+                    <div class="relative flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow">
+                            ${idx + 1}
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">${s.label}</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">${s.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                wrapper.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <span>🔄</span> ${visual.title}
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        ${stepsHtml}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+        }
+
+        // تحديث زر "إكمال الدرس"
+        function updateCompleteButton() {
+            const btn = document.getElementById('mark-complete-btn');
+            const isDone = completedLessons.includes(currentLessonId);
+            if (isDone) {
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-emerald-100 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-800';
+                btn.innerHTML = `<span>✓</span> تم إنجاز الدرس`;
+            } else {
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+                btn.innerHTML = `<span>○</span> تحديد كمكتمل`;
+            }
+        }
+
+        function toggleLessonComplete() {
+            if (!currentLessonId) return;
+            if (completedLessons.includes(currentLessonId)) {
+                completedLessons = completedLessons.filter(id => id !== currentLessonId);
+            } else {
+                completedLessons.push(currentLessonId);
+            }
+            localStorage.setItem('prog_ai_completed', JSON.stringify(completedLessons));
+            updateCompleteButton();
+            updateGlobalProgress();
+        }
+
+        // رسم الاختبار السريع مع التفسير الفوري
+        function renderQuiz(quizQuestions) {
+            const container = document.getElementById('lesson-quiz-container');
+            const scoreBadge = document.getElementById('quiz-score-badge');
+            scoreBadge.classList.add('hidden');
+            container.innerHTML = '';
+
+            let answeredCount = 0;
+            let correctCount = 0;
+
+            quizQuestions.forEach((qObj, qIdx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800';
+
+                const optionsHtml = qObj.options.map((opt, optIdx) => `
+                    <button 
+                        data-q="${qIdx}" 
+                        data-opt="${optIdx}"
+                        class="quiz-opt w-full text-right p-3 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400 transition-all"
+                    >
+                        ${opt}
+                    </button>
+                `).join('');
+
+                qDiv.innerHTML = `
+                    <p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base mb-3">${qIdx + 1}. ${qObj.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+                    <div class="quiz-explain hidden mt-3 p-3 rounded-xl text-xs sm:text-sm bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-100 dark:border-blue-900/50"></div>
+                `;
+
+                container.appendChild(qDiv);
+
+                const buttons = qDiv.querySelectorAll('.quiz-opt');
+                const explainBox = qDiv.querySelector('.quiz-explain');
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (qDiv.dataset.answered === 'true') return;
+                        qDiv.dataset.answered = 'true';
+                        answeredCount++;
+
+                        const selected = parseInt(btn.dataset.opt);
+                        if (selected === qObj.answer) {
+                            correctCount++;
+                            btn.className = 'w-full text-right p-3 rounded-xl text-sm font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300';
+                        } else {
+                            btn.className = 'w-full text-right p-3 rounded-xl text-sm font-bold border-2 border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300';
+                            buttons[qObj.answer].className = 'w-full text-right p-3 rounded-xl text-sm font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300';
+                        }
+
+                        if (qObj.explain) {
+                            explainBox.innerHTML = `<strong>التوضيح:</strong> ${qObj.explain}`;
+                            explainBox.classList.remove('hidden');
+                        }
+
+                        if (answeredCount === quizQuestions.length) {
+                            scoreBadge.classList.remove('hidden');
+                            scoreBadge.textContent = `النتيجة: ${correctCount} / ${quizQuestions.length}`;
+                            if (correctCount === quizQuestions.length && !completedLessons.includes(currentLessonId)) {
+                                toggleLessonComplete();
+                            }
+                        }
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>

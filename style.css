@@ -1,0 +1,340 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-hover {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 0.24);
+}
+
+@keyframes unitGentleFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-7px) rotate(0.4deg);
+    }
+    66% {
+        transform: translateY(4px) rotate(-0.4deg);
+    }
+}
+
+.unit-float-card {
+    animation: unitGentleFloat 4.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.unit-float-card:hover {
+    animation-play-state: paused;
+}
+
+@keyframes morphOrbToRect1 {
+    0% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+    18% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        width: min(450px, 44vw);
+        height: 196px;
+        border-radius: 24px;
+        transform: translate(calc(-50% + 23vw), calc(-50% - 17vh)) scale(1);
+    }
+}
+
+@keyframes morphOrbToRect2 {
+    0% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+    18% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        width: min(450px, 44vw);
+        height: 196px;
+        border-radius: 24px;
+        transform: translate(calc(-50% - 23vw), calc(-50% - 17vh)) scale(1);
+    }
+}
+
+@keyframes morphOrbToRect3 {
+    0% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+    18% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        width: min(450px, 44vw);
+        height: 196px;
+        border-radius: 24px;
+        transform: translate(calc(-50% + 23vw), calc(-50% + 17vh)) scale(1);
+    }
+}
+
+@keyframes morphOrbToRect4 {
+    0% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+    18% {
+        opacity: 1;
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        width: min(450px, 44vw);
+        height: 196px;
+        border-radius: 24px;
+        transform: translate(calc(-50% - 23vw), calc(-50% + 17vh)) scale(1);
+    }
+}
+
+.orb-burst-1 {
+    animation: morphOrbToRect1 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, width, height, opacity;
+}
+
+.orb-burst-2 {
+    animation: morphOrbToRect2 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, width, height, opacity;
+}
+
+.orb-burst-3 {
+    animation: morphOrbToRect3 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, width, height, opacity;
+}
+
+.orb-burst-4 {
+    animation: morphOrbToRect4 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform, width, height, opacity;
+}
+
+@keyframes unitCardReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+    }
+}
+
+.unit-card-reveal {
+    opacity: 0;
+    animation: unitCardReveal 0.35s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes welcomeLineReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes teacherLineReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gradeLineReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes startCtaReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-welcome-line {
+    opacity: 0;
+    animation: welcomeLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.animate-teacher-line {
+    opacity: 0;
+    animation: teacherLineReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.animate-grade-line {
+    opacity: 0;
+    animation: gradeLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+.animate-start-cta {
+    opacity: 0;
+    animation: startCtaReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+#welcome-splash {
+    transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s ease;
+}
+
+#welcome-splash.splash-exit {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.08);
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+.accordion-item.open .accordion-content {
+    max-height: 1800px;
+    opacity: 1;
+}
+
+.accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.perspective {
+    perspective: 1000px;
+}
+
+.flashcard-inner {
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    backface-visibility: hidden;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
